@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException, Query
 from psycopg.rows import dict_row
 from pydantic import BaseModel
 
-from app.api.access import MasterMember, audit, auth_request, workspace_connection
+from app.api.access import DEMO_GUEST_DOMAIN, MasterMember, audit, auth_request, workspace_connection
 from app.api.routes.auth import EmailAddress
 from app.api.routes.conversations import read_messages
 
@@ -14,8 +14,11 @@ router = APIRouter(prefix="/management", tags=["management"])
 Offset = Annotated[int, Query(ge=0, le=100_000)]
 PAGE_SIZE = 30
 # Profile names are display labels only. Account ownership uses the Auth ID.
-_DISPLAY_NAME = """
+_DEMO_EMAIL = f"right(u.email, {len(DEMO_GUEST_DOMAIN)}) = '{DEMO_GUEST_DOMAIN}'"
+_VISIBLE_EMAIL = f"case when {_DEMO_EMAIL} then null else u.email end as email"
+_DISPLAY_NAME = f"""
     coalesce(
+        case when {_DEMO_EMAIL} then 'Demo Master ' || (u.raw_app_meta_data->>'dash_demo_number') end,
         left(nullif(btrim(u.raw_user_meta_data->>'display_name'), ''), 120),
         left(nullif(btrim(u.raw_user_meta_data->>'full_name'), ''), 120),
         left(nullif(btrim(u.raw_user_meta_data->>'name'), ''), 120),
@@ -43,7 +46,7 @@ def _find_auth_user(email: str):
 def list_members(member: MasterMember, offset: Offset = 0) -> dict:
     with workspace_connection() as connection, connection.cursor(row_factory=dict_row) as cursor:
         cursor.execute(f"""
-            select m.user_id, u.email, {_DISPLAY_NAME} as display_name, m.role, m.enabled, m.updated_at
+            select m.user_id, {_VISIBLE_EMAIL}, {_DISPLAY_NAME} as display_name, m.role, m.enabled, m.updated_at
             from public.workspace_memberships m join auth.users u on u.id = m.user_id
             where m.company_id = %s
             order by m.role desc, lower(u.email), m.user_id limit %s offset %s
@@ -53,6 +56,8 @@ def list_members(member: MasterMember, offset: Offset = 0) -> dict:
 
 @router.post("/members", status_code=201)
 def grant_access(payload: EmailAddress, member: MasterMember) -> dict:
+    if payload.email.endswith(DEMO_GUEST_DOMAIN):
+        raise HTTPException(422, "Use a company email address to grant executive access.")
     user = _find_auth_user(payload.email)
     if user is None:
         # A new account has no password. It can enter Dash only by proving mailbox access with OTP.
@@ -104,7 +109,7 @@ def change_access(user_id: UUID, payload: AccessChange, member: MasterMember) ->
 def review_history(member: MasterMember, offset: Offset = 0, owner_id: UUID | None = None) -> dict:
     with workspace_connection() as connection, connection.cursor(row_factory=dict_row) as cursor:
         cursor.execute(f"""
-            select c.id, c.title, c.updated_at, c.owner_id, u.email, {_DISPLAY_NAME} as display_name
+            select c.id, c.title, c.updated_at, c.owner_id, {_VISIBLE_EMAIL}, {_DISPLAY_NAME} as display_name
             from public.conversations c join auth.users u on u.id = c.owner_id
             where c.company_id = %s and (%s::uuid is null or c.owner_id = %s)
             order by c.updated_at desc, c.id limit %s offset %s
@@ -118,7 +123,7 @@ def review_history(member: MasterMember, offset: Offset = 0, owner_id: UUID | No
 def review_conversation(conversation_id: UUID, member: MasterMember) -> dict:
     with workspace_connection() as connection, connection.cursor() as cursor:
         cursor.execute(f"""
-            select c.title, u.email, {_DISPLAY_NAME} from public.conversations c
+            select c.title, {_VISIBLE_EMAIL}, {_DISPLAY_NAME} from public.conversations c
             join auth.users u on u.id = c.owner_id where c.id = %s and c.company_id = %s
         """, (conversation_id, member.company_id))
         row = cursor.fetchone()

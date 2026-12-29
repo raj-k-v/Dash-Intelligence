@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { FormattedAnswer } from './answer-text.jsx';
-import { MasterWelcome } from './master-welcome.jsx';
+import { WorkspaceWelcome } from './master-welcome.jsx';
 import { workspaceJson } from './workspace-api.js';
 import './workspace-access.css';
 
@@ -11,13 +11,23 @@ function SignIn({ onSignedIn, notice }) {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [step, setStep] = useState('email');
-  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState('');
+  const [demoAvailable, setDemoAvailable] = useState(null);
   const [error, setError] = useState('');
   const [resendUntil, setResendUntil] = useState({});
   const [clock, setClock] = useState(Date.now);
   const emailKey = email.trim().toLowerCase();
   const deadline = resendUntil[emailKey] || 0;
   const remaining = Math.max(0, Math.ceil((deadline - clock) / 1000));
+  const busy = Boolean(pending);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    workspaceJson('/auth/demo', { signal: controller.signal })
+      .then(options => { if (!controller.signal.aborted) setDemoAvailable(options.enabled === true); })
+      .catch(() => { if (!controller.signal.aborted) setDemoAvailable(false); });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     if (!deadline) return undefined;
@@ -42,7 +52,7 @@ function SignIn({ onSignedIn, notice }) {
     event.preventDefault();
     const requestingEmail = step !== 'code';
     if (busy || (requestingEmail && Date.now() < deadline)) return;
-    setBusy(true);
+    setPending(requestingEmail ? 'email' : 'code');
     setError('');
     try {
       if (requestingEmail) {
@@ -56,7 +66,20 @@ function SignIn({ onSignedIn, notice }) {
       setError(problem.message);
       if (requestingEmail && problem.retryAfterSeconds) startCooldown(problem.retryAfterSeconds);
     } finally {
-      setBusy(false);
+      setPending('');
+    }
+  }
+
+  async function openDemo() {
+    if (busy || !demoAvailable) return;
+    setPending('demo');
+    setError('');
+    try {
+      onSignedIn(await workspaceJson('/auth/demo', { method: 'POST' }));
+    } catch (problem) {
+      setError(problem.message);
+    } finally {
+      setPending('');
     }
   }
 
@@ -77,14 +100,24 @@ function SignIn({ onSignedIn, notice }) {
       </>}
       {error && <p className="access-error" role="alert">{error}</p>}
       {step === 'code'
-        ? <button className="access-primary" disabled={busy}>{busy ? 'Verifying…' : 'Verify code'}</button>
+        ? <button className="access-primary" disabled={busy}>{pending === 'code' ? 'Verifying…' : 'Verify code'}</button>
         : <button className={step === 'email' ? 'access-primary' : 'access-secondary'} disabled={busy || remaining > 0}>
-          {busy ? 'Sending…' : remaining > 0 ? `Send again in ${formatWait(remaining)}`
+          {pending === 'email' ? 'Sending…' : remaining > 0 ? `Send again in ${formatWait(remaining)}`
             : step === 'email' ? 'Send sign-in email' : 'Send again'}
         </button>}
       {step === 'sent' && <button className="access-secondary" type="button" disabled={busy} onClick={() => setStep('code')}>Enter a code instead</button>}
       {step !== 'email' && <button className="access-secondary" type="button" disabled={busy}
         onClick={() => { setError(''); setCode(''); setStep('email'); }}>Change email</button>}
+      <div className="access-demo">
+        <button className="access-secondary" type="button" disabled={busy || !demoAvailable} aria-describedby="demo-chat-notice" onClick={openDemo}>
+          {pending === 'demo' ? 'Opening demo…' : 'Open demo instance'}
+        </button>
+        <p id="demo-chat-notice">
+          {demoAvailable === null ? 'Checking demo availability…' : demoAvailable
+            ? 'Try Dash with sample data. The workspace admin can review demo chats.'
+            : 'Demo access is unavailable on this deployment.'}
+        </p>
+      </div>
     </form>
   </main>;
 }
@@ -95,11 +128,13 @@ const signInNotices = new Map([
   ['unavailable', 'Sign-in is temporarily unavailable. Try requesting a new email.'],
 ]);
 
-const welcomeSeenKey = 'dash.masterWelcomeSeen';
+const masterWelcomeSeenKey = 'dash.masterWelcomeSeen';
+const demoWelcomeSeenKey = 'dash.demoWelcomeSeen';
 
 function forgetWelcome() {
   try {
-    window.sessionStorage.removeItem(welcomeSeenKey);
+    window.sessionStorage.removeItem(masterWelcomeSeenKey);
+    window.sessionStorage.removeItem(demoWelcomeSeenKey);
   } catch {
     // Browsers can deny storage. The greeting can still be shown and skipped.
   }
@@ -117,16 +152,21 @@ export function WorkspaceGate({ Workspace }) {
 
   const startWorkspace = useCallback((member, freshSignIn = false) => {
     setSession(member);
-    let seenWelcome = false;
-    if (member.role === 'master_admin') {
-      try {
-        seenWelcome = window.sessionStorage.getItem(welcomeSeenKey) === '1';
-        window.sessionStorage.setItem(welcomeSeenKey, '1');
-      } catch {
-        // The state stays local to this render if browser storage is disabled.
-      }
+    if (!member.is_demo && member.role !== 'master_admin') {
+      setShowWelcome(false);
+      return;
     }
-    setShowWelcome(member.role === 'master_admin' && (freshSignIn || !seenWelcome));
+
+    const storageKey = member.is_demo ? demoWelcomeSeenKey : masterWelcomeSeenKey;
+    const sessionMarker = member.is_demo ? member.id : '1';
+    let seenWelcome = false;
+    try {
+      seenWelcome = window.sessionStorage.getItem(storageKey) === sessionMarker;
+      window.sessionStorage.setItem(storageKey, sessionMarker);
+    } catch {
+      // The greeting still works when browser storage is disabled.
+    }
+    setShowWelcome(freshSignIn || !seenWelcome);
   }, []);
 
   useEffect(() => {
@@ -179,7 +219,7 @@ export function WorkspaceGate({ Workspace }) {
         setNotice('Signed out.');
       }} />
     </div>
-    {showWelcome && <MasterWelcome onClose={closeWelcome} />}
+    {showWelcome && <WorkspaceWelcome includeSir={!session.is_demo} onClose={closeWelcome} />}
   </>;
 }
 
@@ -203,9 +243,9 @@ const actions = {
 const pages = [{ id: 'members', label: 'Members' }, { id: 'conversations', label: 'Chat history' }, { id: 'audit', label: 'Audit log' }];
 const pageSize = 30;
 const formatDate = value => new Date(value).toLocaleString();
-const accountLabel = account => account.display_name && account.display_name !== account.email
+const accountLabel = account => account.display_name && account.email && account.display_name !== account.email
   ? `${account.display_name} · ${account.email}`
-  : account.email;
+  : account.display_name || account.email;
 
 export function Management() {
   const [tab, setTab] = useState('members');
@@ -296,12 +336,12 @@ export function Management() {
     {!selected && items?.length > 0 && <ul className="management-list">
       {tab === 'members' && items.map(item => <li key={item.user_id}>
         <div><strong>{item.display_name || item.email}</strong>
-        {item.display_name && item.display_name !== item.email && <small>{item.email}</small>}
+        {item.email && item.display_name && item.display_name !== item.email && <small>{item.email}</small>}
         <small>{item.role === 'master_admin' ? 'Master admin' : 'Executive'} · {item.enabled ? 'Active' : 'Revoked'}</small></div>
         <div className="management-member-actions">
           <button type="button" className="access-secondary" disabled={busy} onClick={() => openManagementTab('conversations', item)}>View chats</button>
           {item.role !== 'master_admin' && <button type="button" className="access-secondary" disabled={busy} onClick={() => {
-            if (item.enabled && !window.confirm(`Revoke workspace access for ${item.email}?`)) return;
+            if (item.enabled && !window.confirm(`Revoke workspace access for ${accountLabel(item)}?`)) return;
             changeAccess(`/management/members/${item.user_id}`, 'PATCH', { enabled: !item.enabled });
           }}>{item.enabled ? 'Revoke' : 'Restore'}</button>}
         </div>
@@ -329,7 +369,7 @@ export function Management() {
       {!transcript && !transcriptError && <p role="status">Opening conversation…</p>}
       {transcript?.messages.map(message => <article key={message.id}>
         <small>{message.role === 'assistant' ? 'Dash' : transcript.display_name || transcript.email} · {formatDate(message.created_at)}</small>
-        <p>{message.role === 'assistant' ? <FormattedAnswer text={message.content} /> : message.content}</p>
+        {message.role === 'assistant' ? <FormattedAnswer text={message.content} /> : <p>{message.content}</p>}
       </article>)}
     </section>}
   </section>;

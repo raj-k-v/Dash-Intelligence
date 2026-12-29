@@ -89,6 +89,8 @@ npm run dev -- --host localhost --port 5173
 
 Open [Dash Intelligence](http://localhost:5173). Vite forwards `/api/v1` requests to FastAPI on port 8000. Request a sign-in link for the master email and open it in the same browser. In **Management access → Members**, grant access to an executive email to test the two roles.
 
+To offer guest access on the synthetic deployment, follow [Enable demo guest access](supabase/SUPABASE_SETUP_GUIDE.md#enable-demo-guest-access). **Open demo instance** creates a separate executive session. The master can review its saved chats under the assigned **Demo Master** name.
+
 Try these questions in Dash Chat.
 
 - What is our employee leave policy?

@@ -13,6 +13,7 @@ from app.core.config import get_settings
 SESSION_COOKIE = "dash_session"
 DEMO_COMPANY_SLUG = "nexora"
 ACCESS_DENIED = "Your account does not have access to this workspace."
+DEMO_GUEST_DOMAIN = "@dash-demo.invalid"
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,7 @@ class Member:
     company_id: UUID
     company_name: str
     role: str
+    demo_name: str | None = None
 
 
 @contextmanager
@@ -63,10 +65,17 @@ def member_for_token(token: str | None) -> Member:
         user = response.json()
         user_id = UUID(user["id"])
         email = user.get("email")
+        demo_number = (user.get("app_metadata") or {}).get("dash_demo_number")
     except (KeyError, TypeError, ValueError) as exc:
         raise HTTPException(503, "Could not verify your Supabase session.") from exc
-    if not email or not user.get("email_confirmed_at"):
+    if not isinstance(email, str) or not email or not user.get("email_confirmed_at"):
         raise HTTPException(403, ACCESS_DENIED)
+    demo_name = None
+    if demo_number is not None or email.endswith(DEMO_GUEST_DOMAIN):
+        if (not email.endswith(DEMO_GUEST_DOMAIN) or not get_settings().demo_guest_access_enabled
+                or type(demo_number) is not int or demo_number < 1):
+            raise HTTPException(403, ACCESS_DENIED)
+        demo_name = f"Demo Master {demo_number}"
     with workspace_connection() as connection, connection.cursor() as cursor:
         cursor.execute("""
             select m.company_id, c.name, m.role
@@ -75,9 +84,9 @@ def member_for_token(token: str | None) -> Member:
             where m.user_id = %s and m.enabled and c.slug = %s
         """, (user_id, DEMO_COMPANY_SLUG))
         row = cursor.fetchone()
-    if row is None:
+    if row is None or (demo_name and row[2] != "executive"):
         raise HTTPException(403, ACCESS_DENIED)
-    return Member(user_id, email, *row)
+    return Member(user_id, email, *row, demo_name=demo_name)
 
 
 def require_member(request: Request) -> Member:
@@ -98,4 +107,4 @@ def audit(cursor, member: Member, action: str, target_id: UUID | None = None) ->
     cursor.execute("""
         insert into public.workspace_audit (company_id, actor_id, actor_email, action, target_id)
         values (%s, %s, %s, %s, %s)
-    """, (member.company_id, member.user_id, member.email, action, target_id))
+    """, (member.company_id, member.user_id, member.demo_name or member.email, action, target_id))

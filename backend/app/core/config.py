@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     supabase_anon_key: str | None = None
     supabase_service_role_key: str | None = Field(default=None, repr=False)
     frontend_origin: str | None = None
+    demo_guest_access_enabled: bool = False
     groq_api_key: str | None = Field(default=None, repr=False)
     groq_model: str = "openai/gpt-oss-20b"
     demo_documents_path: Path = Path(__file__).resolve().parents[3] / "demo_data" / "documents"

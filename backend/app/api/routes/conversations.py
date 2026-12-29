@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from app.core.config import get_settings
 from app.api.access import ACCESS_DENIED, CurrentMember, Member, audit, workspace_connection
+from app.api.demo_guests import check_demo_question_limit
 
 router = APIRouter(prefix="/conversations", tags=["conversations"])
 logger = logging.getLogger(__name__)
@@ -190,8 +191,12 @@ def create_conversation(payload: CreateConversation, member: CurrentMember) -> C
         raise HTTPException(422, "Question cannot be blank.")
     title = (payload.title or "").strip()
     with _connection() as connection, connection.cursor() as cursor:
+        if member.demo_name:
+            check_demo_question_limit(cursor, member)
         row = _create_conversation(cursor, member, title or fallback_title(question), bool(title))
         message = _append_message(cursor, row[0], "user", question)
+        if member.demo_name:
+            audit(cursor, member, "chat.requested", row[0])
         return ConversationDetail(**_summary(row).model_dump(), messages=[message])
 
 
@@ -208,6 +213,8 @@ def prepare_turn(member: Member, conversation_id: UUID | None) -> list[Message]:
         if conversation_id is not None:
             _owned_conversation(cursor, conversation_id, member)
             messages = read_messages(cursor, conversation_id, recent_only=True)
+        if member.demo_name:
+            check_demo_question_limit(cursor, member)
         audit(cursor, member, "chat.requested", conversation_id)
         return messages
 

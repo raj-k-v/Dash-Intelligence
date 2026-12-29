@@ -31,21 +31,21 @@ def analytics(_member: CurrentMember) -> dict:
                 COALESCE(retention.churned,0)
                 FROM generate_series(DATE '2024-01-01', DATE '2025-12-01', INTERVAL '1 month') months(month)
                 LEFT JOIN (
-                    SELECT date_trunc('month',order_date)::date month, sum(total_amount) revenue
+                    SELECT date_trunc('month',order_date)::date AS month, sum(total_amount) revenue
                     FROM dash_demo.orders WHERE status='paid' GROUP BY 1
                 ) sales ON sales.month=months.month
                 LEFT JOIN (
-                    SELECT date_trunc('month',expense_date)::date month, sum(amount) expenses
+                    SELECT date_trunc('month',expense_date)::date AS month, sum(amount) expenses
                     FROM dash_demo.expenses GROUP BY 1
                 ) costs ON costs.month=months.month
                 LEFT JOIN (
-                    SELECT date_trunc('month',start_date)::date month, sum(spend) spend,
+                    SELECT date_trunc('month',start_date)::date AS month, sum(spend) spend,
                            sum(attributed_revenue) attributed_revenue, sum(leads) leads,
                            sum(conversions) conversions
                     FROM dash_demo.campaigns GROUP BY 1
                 ) marketing ON marketing.month=months.month
                 LEFT JOIN (
-                    SELECT date_trunc('month',churn_date)::date month, count(*) churned
+                    SELECT date_trunc('month',churn_date)::date AS month, count(*) churned
                     FROM dash_demo.customers WHERE churn_date IS NOT NULL GROUP BY 1
                 ) retention ON retention.month=months.month
                 ORDER BY months.month""")

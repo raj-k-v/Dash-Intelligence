@@ -29,3 +29,11 @@ Executives can access Nexora data and their own conversations. The master can al
 In **Management access → Chat history**, each saved conversation shows its owner and email. Dash uses the display name from Supabase Auth when present and uses the email as the fallback. To review one account, open **Members** and choose **View chats** next to that person.
 
 To verify the setup, sign in with a separate executive account, create a chat, and check that the master can review it while the executive cannot open Management access. Then revoke the executive and confirm a new protected request is denied.
+
+## Enable demo guest access
+
+1. On the Supabase project containing the synthetic Nexora data, apply [demo_guests.sql](../backend/sql/demo_guests.sql) after the management migration.
+2. Set `DEMO_GUEST_ACCESS_ENABLED=true` in the backend environment and restart or redeploy FastAPI. On Render, set it under **Environment**. Keep the existing backend-only Supabase Auth credentials and keep public signups disabled.
+3. Deploy the frontend with the updated sign-in screen. From a signed-out browser, choose **Open demo instance** and ask a question. Sign in as the master in a separate browser session and open **Management access → Chat history** to review the conversation under **Demo Master 1** or the next assigned number.
+
+Demo guests have the executive role and their own saved chats. The backend provisions a temporary sign-in without sending email. Dash limits new demo sessions to 20 starts per hour across the workspace and each demo guest to ten question submissions. The master can revoke a guest's access and review saved chats after the guest signs out. Using the button again after signing out starts a new guest session.

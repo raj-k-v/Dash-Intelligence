@@ -57,6 +57,15 @@
 }
 .access-card .access-error, .management-panel .access-error { color: #ffc0b8; }
 
+.access-demo {
+  display: grid;
+  gap: 8px;
+}
+
+.access-demo p {
+  font-size: 13px;
+}
+
 .management-panel {
   flex: 1;
   min-height: 0;

@@ -23,6 +23,8 @@
   stroke-linejoin: round;
 }
 
+.master-welcome-lettering-short { width: min(60vw, 484px); }
+
 .master-welcome-lettering path {
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1.01;
