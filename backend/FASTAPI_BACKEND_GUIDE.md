@@ -34,7 +34,7 @@ After `/api/v1/ready` reports `connected`, install the updated dependencies and 
 .\.venv\Scripts\python.exe -m app.scripts.ingest_demo_documents
 ```
 
-On its first run, Sentence Transformers downloads the `BAAI/bge-small-en-v1.5` model. The command extracts the 11 PDFs in `../demo_data/documents/`, makes page-aware chunks, creates normalized 384-dimension embeddings, and inserts both document metadata and chunks into Supabase. It is safe to rerun: existing Nexora document chunks are replaced.
+On its first run, FastEmbed downloads the quantized ONNX version of `BAAI/bge-small-en-v1.5`. The command extracts the 11 PDFs in `../demo_data/documents/`, makes page-aware chunks, creates normalized 384-dimension embeddings, and inserts both document metadata and chunks into Supabase. Re-running the command replaces the existing Nexora chunks for the PDFs it processes.
 
 ## Ask a document question
 

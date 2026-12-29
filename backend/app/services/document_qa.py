@@ -12,7 +12,7 @@ import requests
 from app.core.config import Settings, get_settings
 from app.services.demo_reader import ReaderConfigurationError
 from app.services.demo_sql import QueryResult, execute_demo_sql
-from app.services.ingestion import get_embedding_model, vector_literal
+from app.services.embeddings import embed_texts, vector_literal
 
 logger = logging.getLogger(__name__)
 
@@ -189,9 +189,7 @@ def retrieve_demo_sources(question: str, limit: int = 5, *, company_id: UUID | N
         raise RuntimeError("DATABASE_URL is not configured")
     # BGE recommends this prefix for short search questions.
     query = "Represent this sentence for searching relevant passages: " + question.strip()
-    vector = get_embedding_model().encode(query, normalize_embeddings=True).tolist()
-    if len(vector) != settings.embedding_dimensions:
-        raise ValueError("Query embedding dimensions do not match the database")
+    vector, = embed_texts([query])
     encoded = vector_literal(vector)
     allowed_roles = ["executive", "master_admin"] if workspace_role == "master_admin" else ["executive"]
     with psycopg.connect(settings.database_url, connect_timeout=10) as connection:

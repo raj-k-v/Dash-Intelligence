@@ -10,7 +10,7 @@ Dash Intelligence is a decision-support app for executives. Ask questions about 
 - **Company Analytics** queries PostgreSQL for revenue, customers, employees, churn, and monthly sales, expenses, and campaign activity.
 - **Access and history** use Supabase Auth and server-side membership checks. Executives can search, reopen, rename, pin, and delete their own saved chats. The master admin can grant or revoke executive access and review workspace conversations and audit events.
 
-The frontend uses React and Vite. The backend uses FastAPI, SQLGlot, and Sentence Transformers. Supabase hosts PostgreSQL, pgvector, and Auth. Groq generates the chat answers.
+The frontend uses React and Vite. The backend uses FastAPI, SQLGlot, and FastEmbed with ONNX Runtime. Supabase hosts PostgreSQL, pgvector, and Auth. Groq generates the chat answers.
 
 ## Local setup
 
@@ -75,7 +75,7 @@ From `backend/` in another terminal, run the ingestion command after the schema 
 .\.venv\Scripts\python.exe -m app.scripts.ingest_demo_documents
 ```
 
-The first run downloads the BGE embedding model. Ingestion extracts page text, splits it into overlapping chunks, and stores the chunks and their 384-dimensional embeddings in Supabase. Running ingestion again replaces the existing Nexora index entries for the PDFs it processes.
+The first run downloads the quantized ONNX version of the BGE embedding model. Ingestion extracts page text, splits it into overlapping chunks, and stores the chunks and their 384-dimensional embeddings in Supabase. Running ingestion again replaces the existing Nexora index entries for the PDFs it processes.
 
 ### 4. Start React and sign in
 
@@ -113,5 +113,17 @@ For an end-to-end access check, create a conversation as an invited executive, t
 The demo is designed for synthetic data in a single Nexora workspace. Keep `backend/.env`, personalized bootstrap scripts, and real company data or exports out of version control. Groq receives questions and the document passages or SQL results used to generate answers.
 
 The Vite proxy is for local development. For a hosted deployment, serve the React build over HTTPS and route `/api/v1` on that same origin to FastAPI. Set `ENVIRONMENT=production` and `FRONTEND_ORIGIN` to the HTTPS app origin, then register its `/api/v1/auth/callback` in Supabase.
+
+### Render backend
+
+For a Python Web Service with **Root Directory** set to `backend`, use these settings.
+
+| Setting | Value |
+| --- | --- |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1` |
+| Health Check Path | `/api/v1/health` |
+
+FastAPI loads the ONNX model on the first PDF lookup. That lookup can take longer on an instance without cached model files. Run PDF ingestion locally and check Render's memory metrics during a document question after deploying. When refreshing the index, use the current backend dependencies so document and query embeddings use the same runtime.
 
 See the [backend guide](backend/FASTAPI_BACKEND_GUIDE.md), [frontend guide](frontend/REACT_FRONTEND_GUIDE.md), and [demo data guide](demo_data/NEXORA_DEMO_DATA_GUIDE.md) for implementation and setup details.

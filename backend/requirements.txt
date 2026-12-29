@@ -4,6 +4,6 @@ psycopg[binary]>=3.2,<4.0
 pydantic-settings>=2.6,<3.0
 python-dotenv>=1.0,<2.0
 PyMuPDF>=1.24,<2.0
-sentence-transformers>=3.0,<4.0
+fastembed==0.10.0
 requests>=2.32,<3.0
 sqlglot>=30,<31

@@ -6,15 +6,14 @@ import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
-import fitz
+import pymupdf
 import psycopg
-from sentence_transformers import SentenceTransformer
 
 from app.core.config import get_settings
+from app.services.embeddings import embed_texts, vector_literal
 
 ALLOWED_ROLES = ["master_admin", "executive"]
 ID_NAMESPACE = uuid.UUID("1be2d351-1a9c-492c-b967-d38c5f69b211")
-_model: SentenceTransformer | None = None
 
 
 @dataclass(frozen=True)
@@ -28,7 +27,7 @@ def normalize_text(value: str) -> str:
 
 
 def extract_pages(pdf_path: Path) -> list[tuple[int, str]]:
-    document = fitz.open(pdf_path)
+    document = pymupdf.open(pdf_path)
     try:
         return [(index + 1, normalize_text(page.get_text("text"))) for index, page in enumerate(document)]
     finally:
@@ -55,17 +54,6 @@ def chunk_pages(pages: list[tuple[int, str]], max_characters: int = 1_800, overl
     return chunks
 
 
-def get_embedding_model() -> SentenceTransformer:
-    global _model
-    if _model is None:
-        _model = SentenceTransformer(get_settings().embedding_model)
-    return _model
-
-
-def vector_literal(values: list[float]) -> str:
-    return "[" + ",".join(f"{value:.8f}" for value in values) + "]"
-
-
 def document_type(pdf_path: Path) -> str:
     name = pdf_path.stem
     if "policy" in name or "handbook" in name:
@@ -88,15 +76,12 @@ def ingest_documents(documents_path: Path | None = None) -> dict[str, int]:
         raise RuntimeError("DATABASE_URL is not configured")
 
     prepared: list[tuple[Path, list[TextChunk], list[list[float]]]] = []
-    model = get_embedding_model()
     for pdf_path in pdf_paths:
         chunks = chunk_pages(extract_pages(pdf_path))
         if not chunks:
             continue
-        vectors = model.encode([chunk.text for chunk in chunks], normalize_embeddings=True, show_progress_bar=False)
-        if any(len(vector) != settings.embedding_dimensions for vector in vectors):
-            raise ValueError("Embedding dimension does not match document_chunks.embedding")
-        prepared.append((pdf_path, chunks, [vector.tolist() for vector in vectors]))
+        vectors = embed_texts([chunk.text for chunk in chunks])
+        prepared.append((pdf_path, chunks, vectors))
 
     with psycopg.connect(settings.database_url) as connection:
         with connection.cursor() as cursor:
