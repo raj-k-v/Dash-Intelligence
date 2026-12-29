@@ -1,0 +1,36 @@
+/* Keep sidebar controls in a stable column while only the available width changes. */
+.sidebar,.sidebar.is-collapsed{height:100%;min-height:0;padding:18px 0 0;overflow:hidden}
+.sidebar-heading,.sidebar.is-collapsed .sidebar-heading{height:62px;min-height:62px;display:flex;flex-direction:row;justify-content:flex-start;padding:0 0 14px 19px}
+.sidebar-heading .brand,.sidebar.is-collapsed .brand{display:flex;flex-shrink:0;padding:0}
+.sidebar .brand-mark{width:37px;height:37px;flex-shrink:0}
+.sidebar .brand-mark{font-family:system-ui,sans-serif;font-size:27px;font-weight:600;line-height:1;padding-bottom:12px}
+.sidebar .brand-mark{display:flex;align-items:center;justify-content:center;gap:1px;padding-bottom:5px}
+.sidebar .brand-mark .brand-underscore{font-size:22px;line-height:1;font-weight:600;color:inherit;letter-spacing:0;margin:0}
+.sidebar .brand-mark .brand-asterisk{width:13px;height:13px;flex:none;color:inherit;margin:5px 0 0}
+.sidebar .brand-name,.sidebar.is-collapsed .brand-name{display:block;white-space:nowrap;overflow:hidden;font-size:.95rem;font-weight:600;letter-spacing:-.02em;color:#ededed;opacity:1;transition:opacity 160ms ease}
+.sidebar.is-collapsed .brand-name{opacity:0;pointer-events:none}
+.sidebar-heading .brand{overflow:hidden;white-space:nowrap}
+.sidebar .workspace-label,.sidebar.is-collapsed .workspace-label{display:block;height:62px;flex:none;white-space:nowrap;overflow:hidden;padding:23px 60px 12px 24px;margin:0;opacity:1;transition:color 180ms ease}
+.sidebar.is-collapsed .workspace-label{color:transparent}
+.sidebar nav,.sidebar.is-collapsed nav{position:relative;flex:none;margin:0;padding:4px 10px 14px;border:0;border-left:1px solid #303030;border-right:1px solid #303030;border-radius:0;background:#1b1b1b;overflow:visible}
+.sidebar nav .sidebar-toggle,.sidebar.is-collapsed nav .sidebar-toggle{position:absolute;top:-50px;left:20px;right:auto;width:36px;height:36px;margin:0}
+.sidebar:not(.is-collapsed) nav .sidebar-toggle{left:20px;right:auto;top:-50px}
+.sidebar:not(.is-collapsed) .workspace-label{padding-left:65px}
+.sidebar nav .nav,.sidebar.is-collapsed nav .nav,.sidebar:not(.is-collapsed) nav .nav{height:48px;min-height:48px;width:100%;display:flex;justify-content:flex-start;align-items:center;gap:13px;overflow:hidden;white-space:nowrap;margin:4px 0;padding:0 18px}
+.sidebar nav .nav{font-size:.875rem}
+.sidebar nav .nav svg{width:19px;height:19px;flex:0 0 19px}
+.sidebar nav .nav-label,.sidebar.is-collapsed nav .nav-label{display:block;white-space:nowrap;opacity:1;transition:opacity 140ms ease;animation:none}
+.sidebar.is-collapsed nav .nav-label{opacity:0;pointer-events:none}
+.sidebar .sidebar-bottom,.sidebar.is-collapsed .sidebar-bottom{display:flex;flex:1;min-height:0;overflow:hidden;white-space:nowrap}
+.sidebar.is-collapsed .sidebar-bottom{padding-left:10px;padding-right:10px}
+.sidebar.is-collapsed .sidebar-foot{visibility:hidden}
+.sidebar.is-collapsed .workspace-card{justify-content:center;padding-left:0;padding-right:0}
+.sidebar .workspace-card,.sidebar.is-collapsed .workspace-card{height:76px;min-height:76px;flex:none;box-sizing:border-box;overflow:hidden;white-space:nowrap}
+.sidebar .sidebar-foot,.sidebar.is-collapsed .sidebar-foot{height:52px;min-height:52px;flex:none;box-sizing:border-box;overflow:hidden;white-space:nowrap}
+.sidebar .sidebar-bottom,.sidebar.is-collapsed .sidebar-bottom{animation:none}
+.sidebar .sidebar-bottom,.sidebar.is-collapsed .sidebar-bottom{padding-left:14px;padding-right:14px}
+.sidebar .workspace-card,.sidebar.is-collapsed .workspace-card{justify-content:flex-start;padding-left:8px;padding-right:0}
+.sidebar .sidebar-foot,.sidebar.is-collapsed .sidebar-foot{visibility:visible;opacity:1;transition:opacity 180ms ease}
+.sidebar.is-collapsed .sidebar-foot{opacity:0}
+@media(max-width:900px){.sidebar:not(.is-collapsed){width:246px}.sidebar.is-collapsed{width:76px}.sidebar .nav-label,.sidebar-heading .brand{display:flex}.sidebar:not(.is-collapsed) nav .sidebar-toggle{position:absolute;left:20px;top:-50px}.sidebar:not(.is-collapsed) nav .nav{justify-content:flex-start}.sidebar .sidebar-bottom,.sidebar.is-collapsed .sidebar-bottom{display:flex}}
+@media(prefers-reduced-motion:reduce){.sidebar .nav-label,.sidebar .workspace-label,.sidebar .sidebar-foot,.sidebar .brand-name{transition:none}}

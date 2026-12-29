@@ -1,0 +1,465 @@
+/* Compact, flush-left sidebar. Imported last so the layout has one source of truth. */
+.app {
+  gap: 0;
+  padding: 0;
+}
+
+.sidebar,
+.sidebar.is-collapsed {
+  box-sizing: border-box;
+  width: 260px;
+  height: 100dvh;
+  min-height: 0;
+  flex: 0 0 260px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-right: 1px solid #343434;
+  border-radius: 0;
+  background: #191919;
+  box-shadow: none;
+  transition: width 220ms cubic-bezier(.2,.8,.2,1), flex-basis 220ms cubic-bezier(.2,.8,.2,1);
+}
+
+.sidebar-heading,
+.sidebar.is-collapsed .sidebar-heading {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 60px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 60px;
+  min-height: 60px;
+  padding: 0 14px 0 16px;
+}
+
+.sidebar-heading .brand,
+.sidebar.is-collapsed .sidebar-heading .brand {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.sidebar-heading .brand-name,
+.sidebar.is-collapsed .sidebar-heading .brand-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: #ededed;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  opacity: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar .sidebar-toggle,
+.sidebar.is-collapsed .sidebar-toggle {
+  position: static;
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #a7a7a7;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.sidebar-panel,
+.sidebar.is-collapsed .sidebar-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.sidebar.is-collapsed .sidebar-toggle svg { width: 18px; height: 18px; }
+
+.sidebar-panel > .workspace-label {
+  display: none;
+}
+
+.sidebar-panel nav,
+.sidebar.is-collapsed .sidebar-panel nav {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 12px 10px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sidebar nav .nav,
+.sidebar.is-collapsed nav .nav,
+.sidebar nav .new-chat-button,
+.sidebar.is-collapsed nav .new-chat-button {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: 38px;
+  min-height: 38px;
+  margin: 0;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #b8b8b8;
+  font-family: var(--font-interface);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.sidebar nav .nav > svg,
+.sidebar.is-collapsed nav .nav > svg,
+.sidebar nav .new-chat-button > span:first-child,
+.sidebar.is-collapsed nav .new-chat-button > span:first-child {
+  display: grid;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+}
+
+.sidebar nav .nav > svg,
+.sidebar.is-collapsed nav .nav > svg {
+  stroke-width: 1.9;
+}
+
+.sidebar nav .nav .nav-label,
+.sidebar nav .new-chat-button .nav-label {
+  display: block;
+  min-width: 0;
+  max-width: 220px;
+  width: auto;
+  overflow: hidden;
+  opacity: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 140ms ease, max-width 180ms ease;
+}
+
+.sidebar nav .nav::before,
+.sidebar nav .nav::after {
+  display: none;
+  content: none;
+}
+
+.sidebar nav .nav.active,
+.sidebar.is-collapsed nav .nav.active {
+  background: rgba(255, 255, 255, .08);
+  color: #f0f0f0;
+  box-shadow: none;
+}
+
+.sidebar nav .nav:focus-visible,
+.sidebar nav .new-chat-button:focus-visible,
+.sidebar .sidebar-toggle:focus-visible {
+  outline: 2px solid #8b8b8b;
+  outline-offset: 1px;
+}
+
+.sidebar nav .new-chat-button,
+.sidebar.is-collapsed nav .new-chat-button {
+  border-color: rgba(255, 255, 255, .14);
+  color: #d0d0d0;
+}
+
+.sidebar nav .new-chat-button > span:first-child,
+.sidebar.is-collapsed nav .new-chat-button > span:first-child {
+  position: relative;
+  font-size: 0;
+  line-height: 0;
+}
+
+.sidebar nav .new-chat-button > span:first-child::before,
+.sidebar nav .new-chat-button > span:first-child::after {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.sidebar nav .new-chat-button > span:first-child::before {
+  width: 14px;
+  height: 2px;
+}
+
+.sidebar nav .new-chat-button > span:first-child::after {
+  width: 2px;
+  height: 14px;
+}
+
+.sidebar .sidebar-history,
+.sidebar.is-collapsed .sidebar-history {
+  display: flex;
+  flex: 1 1 0%;
+  height: auto;
+  min-height: 0;
+  padding: 12px 8px 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+  border: 0;
+  background: transparent;
+}
+
+.sidebar .sidebar-history::-webkit-scrollbar { width: 6px; }
+.sidebar .sidebar-history::-webkit-scrollbar-thumb { border-radius: 8px; background: #555; }
+
+.sidebar .recent-row,
+.sidebar .recent-group-label,
+.sidebar .recent-heading { font-family: var(--font-interface); }
+
+.sidebar .sidebar-bottom,
+.sidebar.is-collapsed .sidebar-bottom {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 128px;
+  padding: 0 14px 12px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sidebar .workspace-card,
+.sidebar.is-collapsed .workspace-card {
+  flex: 0 0 76px;
+  height: 76px;
+  min-height: 76px;
+  padding: 16px 2px;
+}
+
+.sidebar .sidebar-foot,
+.sidebar.is-collapsed .sidebar-foot {
+  flex: 0 0 52px;
+  height: 52px;
+  min-height: 52px;
+  padding: 17px 2px 0;
+}
+
+.sidebar.is-collapsed,
+.sidebar.is-collapsed .sidebar-panel {
+  width: 60px;
+}
+
+.sidebar.is-collapsed {
+  position: relative;
+  z-index: 30;
+  flex-basis: 60px;
+  overflow: visible;
+}
+
+.sidebar.is-collapsed .sidebar-heading {
+  position: relative;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+.sidebar.is-collapsed .sidebar-panel { overflow: visible; }
+.sidebar.is-collapsed .sidebar-heading .brand,
+.sidebar.is-collapsed .sidebar-history,
+.sidebar.is-collapsed .workspace-label,
+.sidebar.is-collapsed .sidebar-foot { display: none; }
+
+.sidebar.is-collapsed .sidebar-toggle {
+  position: relative;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.sidebar.is-collapsed .sidebar-panel nav {
+  gap: 4px;
+  margin: 0;
+  padding: 12px 10px 0;
+}
+
+.sidebar.is-collapsed nav .nav,
+.sidebar.is-collapsed nav .new-chat-button {
+  flex-basis: 40px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  overflow: visible;
+  border-radius: 8px;
+}
+
+.sidebar.is-collapsed nav .nav > svg,
+.sidebar.is-collapsed nav .new-chat-button > span:first-child {
+  flex-basis: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar.is-collapsed nav .nav .nav-label,
+.sidebar.is-collapsed nav .new-chat-button .nav-label {
+  display: none;
+}
+
+.sidebar.is-collapsed nav .new-chat-button {
+  border-color: transparent;
+  color: #b8b8b8;
+}
+
+.sidebar.is-collapsed nav .nav.active { background: rgba(255, 255, 255, .08); }
+.sidebar.is-collapsed .sidebar-bottom {
+  position: relative;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 0 0 12px;
+  overflow: visible;
+}
+
+.sidebar.is-collapsed .workspace-card {
+  flex: 0 0 32px;
+  justify-content: center;
+  width: 100%;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+}
+
+.sidebar.is-collapsed .workspace-card > div,
+.sidebar.is-collapsed .workspace-card > .workspace-dots { display: none; }
+
+.sidebar.is-collapsed .workspace-avatar {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sidebar .workspace-avatar { border: 0; padding: 0; cursor: pointer; }
+
+.sidebar-account-menu {
+  position: absolute;
+  z-index: 40;
+  bottom: 12px;
+  left: calc(100% + 8px);
+  display: flex;
+  width: 210px;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 14px;
+  border: 1px solid #414141;
+  border-radius: 10px;
+  background: #242424;
+  color: #e8e8e8;
+  box-shadow: 0 10px 30px #0008;
+  font: 13px/1.4 var(--font-interface);
+}
+
+.sidebar-account-menu span { color: #999; font-size: 12px; }
+
+.sidebar.is-collapsed [data-tooltip]::after {
+  position: absolute;
+  z-index: 50;
+  top: 50%;
+  left: calc(100% + 8px);
+  display: block;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 8px;
+  transform: translateY(-50%) translateX(-3px);
+  border: 1px solid #414141;
+  border-radius: 7px;
+  background: #242424;
+  color: #eee;
+  content: attr(data-tooltip);
+  font: 12px/1.2 var(--font-interface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease, transform 120ms ease;
+  white-space: nowrap;
+}
+
+.sidebar.is-collapsed [data-tooltip]:hover::after,
+.sidebar.is-collapsed [data-tooltip]:focus-visible::after {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+}
+
+.sidebar.is-collapsed .sidebar-toggle:hover { background: rgba(255, 255, 255, .05); }
+.sidebar.is-collapsed nav .nav:hover:not(.active),
+.sidebar.is-collapsed nav .new-chat-button:hover { background: rgba(255, 255, 255, .05); }
+.sidebar.is-collapsed nav .nav:focus-visible,
+.sidebar.is-collapsed nav .new-chat-button:focus-visible,
+.sidebar.is-collapsed .sidebar-toggle:focus-visible,
+.sidebar.is-collapsed .workspace-avatar:focus-visible {
+  outline: 2px solid #aaa;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sidebar nav .nav:hover:not(.active),
+  .sidebar nav .new-chat-button:hover,
+  .sidebar .sidebar-toggle:hover {
+    background: rgba(255, 255, 255, .05);
+    color: #f0f0f0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar nav .nav,
+  .sidebar nav .new-chat-button,
+  .sidebar .sidebar-toggle,
+  .sidebar nav .nav .nav-label,
+  .sidebar nav .new-chat-button .nav-label {
+    transition: none;
+  }
+}
+
+@media (hover: none) {
+  .sidebar.is-collapsed .sidebar-toggle { background: transparent; }
+}

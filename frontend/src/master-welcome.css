@@ -1,0 +1,68 @@
+.workspace-welcome-content { display: contents; }
+
+.master-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 50%, #161f29 0%, #0a0d11 47%, #050608 82%);
+  color: #eff3f6;
+  animation: master-welcome-fade 360ms ease 3160ms forwards;
+}
+
+.master-welcome-lettering {
+  display: block;
+  width: min(85vw, 680px);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.master-welcome-lettering path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1.01;
+  animation: master-welcome-write var(--pen-duration) linear var(--pen-delay) both;
+}
+
+.master-welcome .master-welcome-skip {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #b8c2cb;
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.master-welcome .master-welcome-skip:hover { color: #fff; }
+.master-welcome .master-welcome-skip:focus-visible {
+  outline: 1px solid #a5b4c1 !important;
+  outline-offset: 2px;
+}
+
+@keyframes master-welcome-write {
+  from { stroke-dashoffset: 1.01; opacity: 0; }
+  5% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes master-welcome-fade {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .master-welcome, .master-welcome-lettering path { animation: none; }
+  .master-welcome-lettering path { stroke-dashoffset: 0; }
+}

@@ -1,0 +1,92 @@
+.access-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #101215;
+  color: #f1f1f1;
+}
+
+.access-card {
+  width: min(100%, 440px);
+  display: grid;
+  gap: 14px;
+  padding: clamp(24px, 6vw, 40px);
+  border: 1px solid #34373c;
+  border-radius: 24px;
+  background: #191c21;
+}
+
+.access-card h1, .access-card p, .management-panel h1, .management-panel p { margin: 0; }
+.access-product { font-size: 14px; font-weight: 650; }
+.access-card p, .management-panel small { color: #b8bbc1; overflow-wrap: anywhere; }
+.access-card label, .management-grant label { font-size: 14px; font-weight: 600; }
+
+.access-card input, .management-grant input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #535861;
+  border-radius: 10px;
+  background: #121417;
+  color: #f1f1f1;
+  font: inherit;
+}
+
+.access-primary, .access-secondary, .management-tabs button {
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.access-primary { background: #eeeeef; color: #17191c; font-weight: 650; }
+.access-primary:hover { background: #d1d3d7; }
+.access-secondary, .management-tabs button { background: #292d33; color: #f1f1f1; }
+.access-secondary:hover, .management-tabs button:hover { background: #393e46; }
+.access-primary:disabled, .access-secondary:disabled { cursor: default; opacity: .65; }
+.access-shell :focus-visible, .management-panel :focus-visible, .workspace-signout:focus-visible {
+  outline: 2px solid #d4d8e0 !important;
+  outline-offset: 3px;
+}
+.access-card .access-error, .management-panel .access-error { color: #ffc0b8; }
+
+.management-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  width: min(100%, 1000px);
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 40px);
+  color: #f1f1f1;
+}
+.management-panel h1 { font-size: clamp(25px, 4vw, 38px); }
+.management-tabs, .management-pages, .management-grant > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.management-tabs { margin: 20px 0; }
+.management-tabs button[aria-pressed="true"] { color: #17191c; background: #eeeeef; }
+.management-grant { display: grid; gap: 8px; margin-block: 20px; }
+.management-grant input { width: auto; flex: 1 1 220px; }
+.management-list { list-style: none; display: grid; gap: 3px; padding: 0; margin: 16px 0; }
+.management-list li, .management-transcript {
+  background: #191c21;
+  border: 1px solid #34373c;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.management-list li, .management-transcript-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.management-member-actions, .management-history-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.management-history-filter { margin-block: 12px; }
+.management-history-filter p, .management-transcript > p { overflow-wrap: anywhere; }
+.management-transcript > p { margin-top: 8px; }
+.management-list strong, .management-list small { display: block; overflow-wrap: anywhere; }
+.management-list small { margin-top: 4px; }
+.management-transcript { margin-block: 20px; }
+.management-transcript article { border-top: 1px solid #34373c; padding-block: 10px; margin-top: 8px; }
+.management-transcript article p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 5px; }
+.workspace-signout { min-height: 34px; padding: 4px 10px; }

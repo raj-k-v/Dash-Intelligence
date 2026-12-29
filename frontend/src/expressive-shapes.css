@@ -1,0 +1,44 @@
+/* One continuous rounded frame around the workspace, with related softer shapes. */
+.app{gap:10px;padding:10px;background:#111;}
+.sidebar{border:1px solid #303030;border-radius:26px;padding-top:25px;overflow:hidden;}
+.main{border:1px solid #323232;border-radius:26px;overflow:hidden;box-shadow:0 10px 34px #0003;}
+.topbar{border-radius:25px 25px 0 0;padding-left:38px;padding-right:38px;}
+.nav{border-radius:999px;}
+.workspace-card{padding-left:8px;padding-right:8px;}
+.composer{border-radius:28px;background:#272727;border-color:#454545;}
+.composer:focus-within{border-radius:28px;border-color:#a5a5a5;}
+.suggestion{border-radius:22px;}
+.source-chip{border-radius:999px;}
+.message.user{border-radius:26px 26px 9px 26px;}
+.panel{border-radius:28px;}
+.jump-latest{border-radius:50%;}
+.sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:4px}.sidebar-heading .brand{min-width:0}.sidebar-toggle{flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:#aaa;cursor:pointer;transition:background-color 140ms ease,color 140ms ease}.sidebar-toggle:focus-visible{outline:2px solid #ddd;outline-offset:2px}.sidebar.is-collapsed{width:76px;padding-left:10px;padding-right:10px}.sidebar.is-collapsed .sidebar-heading{flex-direction:column;gap:14px}.sidebar.is-collapsed .brand{padding:0}.sidebar.is-collapsed .brand-name,.sidebar.is-collapsed .workspace-label,.sidebar.is-collapsed .nav-label,.sidebar.is-collapsed .sidebar-bottom{display:none}.sidebar.is-collapsed nav{margin-top:25px}.sidebar.is-collapsed .nav{justify-content:center;padding:13px 0}.sidebar.is-collapsed .nav svg{flex-shrink:0}
+@media(hover:hover) and (pointer:fine){.sidebar-toggle:hover{background:#303030;color:#fff}}
+@media(max-width:900px){.sidebar-heading{flex-direction:column;gap:12px}.sidebar-heading .brand-name,.sidebar .nav-label{display:none}.sidebar nav{margin-top:25px}.sidebar:not(.is-collapsed){width:76px}.sidebar.is-collapsed{width:58px}.sidebar.is-collapsed .brand{display:none}.sidebar.is-collapsed .sidebar-heading{gap:0}.sidebar .nav{justify-content:center}.sidebar-bottom{display:none}}
+@media(prefers-reduced-motion:reduce){.sidebar-toggle{transition:none}}
+
+/* The brand floats above a distinct navigation panel. */
+.sidebar{background:transparent;border:0;box-shadow:none;overflow:visible;padding:18px 0 0;gap:0}
+.sidebar-heading{min-height:62px;padding:0 14px 14px}
+.sidebar .workspace-label{margin:0;padding:23px 24px 12px;background:#1b1b1b;border:1px solid #303030;border-bottom:0;border-radius:24px 24px 0 0}
+.sidebar nav{background:#1b1b1b;border-left:1px solid #303030;border-right:1px solid #303030;padding:0 10px 14px}
+.sidebar-bottom{background:#1b1b1b;border:1px solid #303030;border-top:0;border-radius:0 0 24px 24px;padding:0 14px 18px;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.sidebar.is-collapsed{padding:18px 0 0}
+.sidebar.is-collapsed .sidebar-heading{padding:0 0 14px}
+.sidebar.is-collapsed nav{margin-top:0;padding:10px 7px 14px;border:1px solid #303030;border-radius:22px}
+@media(max-width:900px){.sidebar:not(.is-collapsed),.sidebar.is-collapsed{padding:14px 0 0}.sidebar-heading{padding:0 0 14px}.sidebar nav{margin-top:0;padding:10px 7px 14px;border:1px solid #303030;border-radius:22px}.sidebar-bottom{display:none}}
+.sidebar-heading{justify-content:center}.sidebar-heading .brand,.sidebar.is-collapsed .brand{display:flex;padding:0}.sidebar .brand-mark{width:37px;height:37px;flex-shrink:0}.sidebar nav .sidebar-toggle{margin:0 0 8px auto}.sidebar.is-collapsed nav .sidebar-toggle{margin:0 auto 8px}
+.workspace-card>div:nth-child(2),.workspace-dots{display:none}
+/* The collapsed navigation keeps the same full-height frame as the open sidebar. */
+.sidebar.is-collapsed nav{flex:1;min-height:0;align-content:start}
+@media(max-width:900px){.sidebar nav{flex:1;min-height:0;align-content:start}}
+/* Align the collapse control with the workspace heading. */
+.sidebar:not(.is-collapsed) nav{position:relative;padding-top:4px}
+.sidebar:not(.is-collapsed) nav .sidebar-toggle{position:absolute;right:15px;top:-45px;margin:0;width:36px;height:36px}
+.sidebar:not(.is-collapsed) nav .nav{margin:4px 0;min-height:48px}
+.workspace-card .workspace-dots{display:none}
+.sidebar.is-collapsed nav .sidebar-toggle{position:static;margin:0 auto 12px}
+.sidebar.is-collapsed nav .nav{margin:4px auto}
+@media(max-width:900px){.sidebar:not(.is-collapsed) nav .sidebar-toggle{position:static;margin:0 auto 12px}.sidebar:not(.is-collapsed) nav{padding-top:10px}.sidebar:not(.is-collapsed) nav .nav{margin:4px auto}}
+@media(max-width:900px){.app{gap:6px;padding:6px}.sidebar,.main{border-radius:22px}.topbar{border-radius:21px 21px 0 0;padding-left:20px;padding-right:20px}}
+@media(max-width:520px){.app{gap:4px;padding:4px}.sidebar,.main{border-radius:18px}.topbar{border-radius:17px 17px 0 0;padding-left:14px;padding-right:14px}.composer{border-radius:24px}.message.user{border-radius:22px 22px 7px 22px}}

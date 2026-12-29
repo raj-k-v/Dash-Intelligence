@@ -1,0 +1,21 @@
+/* Responsive, interruptible transitions for the workspace controls. */
+:root{--motion-fluid:cubic-bezier(.2,0,0,1);--motion-out:cubic-bezier(.23,1,.32,1)}
+.sidebar{transition:width 260ms var(--motion-fluid),padding 260ms var(--motion-fluid)}
+.sidebar-heading,.brand,.sidebar-toggle,.nav,.workspace-card,.demo-pill,.header-avatar,.suggestion,.composer,.composer-footer button,.jump-latest,.source-chip,.panel,.period{transition-property:background-color,border-color,color,box-shadow,transform,opacity;transition-duration:180ms;transition-timing-function:var(--motion-out)}
+.sidebar-toggle svg{transition:transform 240ms var(--motion-out)}
+.sidebar.is-collapsed .sidebar-toggle svg{transform:rotate(180deg)}
+.sidebar-heading .brand,.sidebar-bottom,.workspace-label,.nav-label{animation:control-in 220ms var(--motion-out) both}
+.nav svg,.suggestion-icon svg,.suggestion-arrow,.metric-icon,.panel-icon{transition:transform 200ms var(--motion-out),color 180ms ease}
+.nav.active svg{transform:scale(1.08)}
+.composer:focus-within{transition:border-color 180ms ease,background-color 180ms ease,box-shadow 180ms ease}
+.composer-footer button:not(:disabled):active,.sidebar-toggle:active,.jump-latest:active{transform:scale(.94)}
+.suggestion:active,.nav:active{transform:scale(.98)}
+.source-chip{animation:control-in 220ms var(--motion-out) both}
+.source-chip:nth-child(2){animation-delay:25ms}.source-chip:nth-child(3){animation-delay:50ms}.source-chip:nth-child(4){animation-delay:75ms}.source-chip:nth-child(5){animation-delay:100ms}.source-chip:nth-child(6){animation-delay:125ms}
+.metric-grid .metric{animation:control-in 240ms var(--motion-out) both}
+.metric-grid .metric:nth-child(2){animation-delay:35ms}.metric-grid .metric:nth-child(3){animation-delay:70ms}.metric-grid .metric:nth-child(4){animation-delay:105ms}
+.analytics-grid .panel{animation:control-in 240ms var(--motion-out) 100ms both}
+.chat-error{animation:control-in 180ms var(--motion-out) both}
+@keyframes control-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover) and (pointer:fine){.sidebar-toggle:hover svg{transform:scale(1.08)}.sidebar.is-collapsed .sidebar-toggle:hover svg{transform:rotate(180deg) scale(1.08)}.suggestion:hover .suggestion-arrow{transform:translate(3px,-3px)}.suggestion:hover .suggestion-icon svg{transform:scale(1.08)}.composer-footer button:not(:disabled):hover{transform:scale(1.06)}.jump-latest:hover{transform:translateY(-2px)}.source-chip:hover{background:#323232;border-color:#777}}
+@media(prefers-reduced-motion:reduce){.sidebar,.sidebar-heading,.brand,.sidebar-toggle,.sidebar-toggle svg,.nav,.workspace-card,.demo-pill,.header-avatar,.suggestion,.composer,.composer-footer button,.jump-latest,.source-chip,.panel,.period,.nav svg,.suggestion-icon svg,.suggestion-arrow,.metric-icon,.panel-icon{transition:none!important;animation:none!important}.sidebar.is-collapsed .sidebar-toggle svg{transform:rotate(180deg)}.suggestion:active,.nav:active,.composer-footer button:not(:disabled):active,.sidebar-toggle:active,.jump-latest:active{transform:none}}

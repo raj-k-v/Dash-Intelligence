@@ -1,0 +1,41 @@
+:root {
+  --md-surface: #141414;
+  --md-surface-container: #222;
+  --md-surface-high: #2b2b2b;
+  --md-outline: #484848;
+  --md-on-surface: #ededed;
+  --md-muted: #aaa;
+  --md-primary: #ededed;
+  --md-on-primary: #202020;
+  --md-secondary-container: #303030;
+  --md-on-secondary: #f2f2f2;
+  --font-interface: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-reading: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-interface);
+  font-optical-sizing: auto;
+}
+
+.brand strong, .insight-num, button, input, select, textarea {
+  font-family: var(--font-interface);
+}
+
+.insight-num, .metric strong {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.sidebar{background:#181818;border-color:#303030}.brand span,.workspace-label,.sidebar-foot{color:#999}.workspace-card,.sidebar-foot{border-color:#343434}.workspace-avatar,.header-avatar{background:#343434;color:#e8e8e8}.workspace-card strong,.breadcrumbs strong{color:#e8e8e8}.workspace-card div:nth-child(2)>span,.breadcrumbs{color:#a0a0a0}.topbar{border-color:#2a2a2a}.breadcrumbs span{color:#696969}.demo-pill{background:#272727;color:#bbb}.demo-pill span,.status-dot{background:#9faf9f}
+.chat-intro h1, .section-heading h1 {
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+  color: #ededed;
+}
+.chat-intro h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.chat-intro h1 em { font-style: italic; color: #a6a6a6; }
+.section-heading h1 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+.chat-intro p,.section-heading p{font-size:1rem;line-height:1.55;color:#aaa}.eyebrow,.suggestion-label,.workspace-label{font-size:.75rem;letter-spacing:.08em;color:#aaa}.nav{font-size:.875rem}.breadcrumbs,.period{font-size:.875rem}.suggestion{background:#242424;border-color:#383838;color:#ddd;font-size:.875rem;line-height:1.5}.suggestion-icon,.suggestion-arrow{color:#aaa}
+.composer{background:#292929;border-color:#444}.composer:focus-within{background:#2b2b2b;border-color:#aaa;box-shadow:0 0 0 1px #aaa}.composer textarea{font-size:1rem;line-height:1.5;color:#eee}.composer textarea::placeholder,.composer-footer>span,.under-composer{color:#aaa}.composer-footer>span,.under-composer{font-size:.75rem}.composer-footer button:disabled{background:#454545;color:#aaa}.waveform path{stroke:#eee}.message{font-size:1rem;line-height:1.7}.message-label{font-size:.75rem;color:#aaa}.message.user .message-label{color:#666}.source-chip{background:#262626;border-color:#444;color:#ddd;font-size:.8125rem}.thinking{color:#ccc}.jump-latest{background:#343434;border-color:#555;color:#eee}
+.period{background:#292929;border-color:#444;color:#ddd}.demo-banner{background:#242824;border-color:#414941;color:#c1cbc1;font-size:.8125rem;line-height:1.5}.panel{background:#222;border-color:#383838}.metric-top{font-size:.6875rem;letter-spacing:.04em;color:#aaa}.metric-icon{background:#333;color:#ddd}.metric strong{font-family:inherit;font-size:1.5rem;line-height:1.2}.metric small,.panel p,.insight small,.analytics-note{font-size:.8125rem;line-height:1.5;color:#aaa}.panel h2{font-family:inherit;font-size:1rem;line-height:1.35}.chart-message{background:#222;color:#aaa}.chart-message strong,.insight strong{font-size:.875rem;color:#ddd}.chart-grid span,.insight{border-color:#3d3d3d}.insight-num,.panel-icon{color:#aaa}
+@media(hover:hover) and (pointer:fine){.nav:hover:not(.active){background:#292929;color:#eee}.suggestion:hover{background:#303030;border-color:#555;color:#fff}.jump-latest:hover{background:#444}}
+@media(prefers-contrast:more){.sidebar,.topbar{background:#141414}.nav.active,.composer,.panel,.suggestion{border-color:#eee}}
+@media(max-width:750px){.chat-intro h1{font-size:1.8rem}.section-heading h1{font-size:1.75rem}}

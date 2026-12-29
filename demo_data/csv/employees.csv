@@ -1,0 +1,121 @@
+id,company_id,employee_number,full_name,email,department,job_title,region,start_date,employment_status
+8cea2fda-b752-5680-b8b8-baa8bea4056e,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-001,Ava Patel,ava.patel@nexora.example,Sales,Account Executive,North America,2021-01-01,active
+b733657a-d71c-5cbe-aa72-7a01a3390e7b,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-002,Liam Patel,liam.patel@nexora.example,Marketing,Growth Specialist,Europe,2022-02-01,active
+4c42a600-2eae-5eab-9aa8-8d033ded4cab,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-003,Maya Patel,maya.patel@nexora.example,Finance,Financial Analyst,Asia Pacific,2023-03-01,active
+7adb162a-5ebe-5a50-a29f-2094eef81e29,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-004,Noah Patel,noah.patel@nexora.example,HR,People Operations Specialist,North America,2021-04-01,active
+58733693-4ae1-55c5-94fa-d9edcb5d2f95,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-005,Zara Patel,zara.patel@nexora.example,Operations,Operations Manager,Europe,2022-05-01,active
+8b0e31b8-447d-56ae-abe1-2cf01dac8073,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-006,Ethan Patel,ethan.patel@nexora.example,Sales,Account Executive,Asia Pacific,2023-06-01,active
+0effc763-15a5-58a3-9531-df913ff50b82,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-007,Priya Patel,priya.patel@nexora.example,Marketing,Growth Specialist,North America,2021-07-01,active
+55076fd2-a4eb-5d52-9c88-d71d80398c1e,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-008,Owen Patel,owen.patel@nexora.example,Finance,Financial Analyst,Europe,2022-08-01,active
+ea3aeb38-717e-56a2-9e0d-ea3c7bb8c7d6,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-009,Sofia Patel,sofia.patel@nexora.example,HR,People Operations Specialist,Asia Pacific,2023-09-01,active
+ddba3d5f-d4ca-5b9a-b997-b70653ad3b09,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-010,Lucas Patel,lucas.patel@nexora.example,Operations,Operations Manager,North America,2021-10-01,active
+6331f53e-6b00-5fe3-b860-7fb93cfa944f,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-011,Amelia Patel,amelia.patel@nexora.example,Sales,Account Executive,Europe,2022-11-01,active
+9179b442-3090-5b21-ae5c-446218d38448,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-012,Mateo Patel,mateo.patel@nexora.example,Marketing,Growth Specialist,Asia Pacific,2023-12-01,active
+04e3a248-dab4-5c08-b3ab-afd1b8664fe2,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-013,Ava Chen,ava.chen@nexora.example,Finance,Financial Analyst,North America,2021-01-01,active
+95c634ee-f125-5d48-b7ff-a1af190d0742,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-014,Liam Chen,liam.chen@nexora.example,HR,People Operations Specialist,Europe,2022-02-01,active
+f29ccb81-9ad5-54fb-8eeb-bb3a48cdc634,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-015,Maya Chen,maya.chen@nexora.example,Operations,Operations Manager,Asia Pacific,2023-03-01,active
+8ce921e9-1e55-5638-b7e0-1fcc4a7157c8,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-016,Noah Chen,noah.chen@nexora.example,Sales,Account Executive,North America,2021-04-01,active
+659395e8-d440-5f20-a257-12ffff78ffae,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-017,Zara Chen,zara.chen@nexora.example,Marketing,Growth Specialist,Europe,2022-05-01,active
+1fa52884-2e0c-5cd5-9257-2d049394dbdc,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-018,Ethan Chen,ethan.chen@nexora.example,Finance,Financial Analyst,Asia Pacific,2023-06-01,active
+9ac0449c-58e7-5c18-94f8-e115dfd4f2c0,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-019,Priya Chen,priya.chen@nexora.example,HR,People Operations Specialist,North America,2021-07-01,active
+631f15bb-8cf6-5312-98a2-8bace0f38fbd,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-020,Owen Chen,owen.chen@nexora.example,Operations,Operations Manager,Europe,2022-08-01,active
+29750c5e-17e1-5be6-b4d3-e834a1038ee0,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-021,Sofia Chen,sofia.chen@nexora.example,Sales,Account Executive,Asia Pacific,2023-09-01,active
+3b9bae60-6f0e-5407-9a4e-59cb97744026,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-022,Lucas Chen,lucas.chen@nexora.example,Marketing,Growth Specialist,North America,2021-10-01,active
+c2e45c01-b7c2-5374-ab09-9d8f9f761e7f,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-023,Amelia Chen,amelia.chen@nexora.example,Finance,Financial Analyst,Europe,2022-11-01,active
+835ad660-930d-5bc8-8659-688f60524277,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-024,Mateo Chen,mateo.chen@nexora.example,HR,People Operations Specialist,Asia Pacific,2023-12-01,active
+f9eaa1ac-8ff6-5201-9bf9-166be38a4290,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-025,Ava Morgan,ava.morgan@nexora.example,Operations,Operations Manager,North America,2021-01-01,active
+134763a5-d92f-5680-8694-7d3ba29ee4fc,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-026,Liam Morgan,liam.morgan@nexora.example,Sales,Account Executive,Europe,2022-02-01,active
+4109c1ab-d952-5459-a763-c7d100d82616,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-027,Maya Morgan,maya.morgan@nexora.example,Marketing,Growth Specialist,Asia Pacific,2023-03-01,active
+4e99b786-52da-5b3b-9bd4-bbd409c56999,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-028,Noah Morgan,noah.morgan@nexora.example,Finance,Financial Analyst,North America,2021-04-01,active
+fdabe74b-da65-56c1-bf28-9daad8a98b68,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-029,Zara Morgan,zara.morgan@nexora.example,HR,People Operations Specialist,Europe,2022-05-01,active
+188b8aff-2795-5f75-8fe6-1bd3c8d2ca2b,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-030,Ethan Morgan,ethan.morgan@nexora.example,Operations,Operations Manager,Asia Pacific,2023-06-01,active
+b31ef9a0-4d53-56bd-b6b9-1e72d68f2a68,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-031,Priya Morgan,priya.morgan@nexora.example,Sales,Account Executive,North America,2021-07-01,active
+919f7d0c-fc39-573c-9128-1aa48266ee72,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-032,Owen Morgan,owen.morgan@nexora.example,Marketing,Growth Specialist,Europe,2022-08-01,active
+3109a49b-a87b-57a4-a484-b33884869817,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-033,Sofia Morgan,sofia.morgan@nexora.example,Finance,Financial Analyst,Asia Pacific,2023-09-01,active
+2b5774b0-9930-5259-8d40-b7d233ca3c8a,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-034,Lucas Morgan,lucas.morgan@nexora.example,HR,People Operations Specialist,North America,2021-10-01,active
+a92ce677-2e03-5694-ad73-381f77003f30,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-035,Amelia Morgan,amelia.morgan@nexora.example,Operations,Operations Manager,Europe,2022-11-01,active
+43f49891-e55e-5b6c-86a0-3b36ad0046f0,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-036,Mateo Morgan,mateo.morgan@nexora.example,Sales,Account Executive,Asia Pacific,2023-12-01,active
+4e994cb2-268c-56bc-a4e5-aa6b915508ad,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-037,Ava Reed,ava.reed@nexora.example,Marketing,Growth Specialist,North America,2021-01-01,active
+c0b82c3a-0b76-5ab6-bca4-fc4fed2e32db,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-038,Liam Reed,liam.reed@nexora.example,Finance,Financial Analyst,Europe,2022-02-01,active
+e32bc6af-4b3c-58ed-b7b4-0ab8c2051c04,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-039,Maya Reed,maya.reed@nexora.example,HR,People Operations Specialist,Asia Pacific,2023-03-01,active
+235a7ccf-689a-5edd-813d-4001fbe3acc2,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-040,Noah Reed,noah.reed@nexora.example,Operations,Operations Manager,North America,2021-04-01,active
+0a1bb28c-d434-5785-b102-b73e60ff7fa3,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-041,Zara Reed,zara.reed@nexora.example,Sales,Account Executive,Europe,2022-05-01,active
+93d984df-c1eb-5266-bcf3-17db8b19c63b,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-042,Ethan Reed,ethan.reed@nexora.example,Marketing,Growth Specialist,Asia Pacific,2023-06-01,active
+5641b51a-4f75-5424-b0ad-d07752f4ef70,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-043,Priya Reed,priya.reed@nexora.example,Finance,Financial Analyst,North America,2021-07-01,active
+964bf4ba-5382-5183-b5d8-8237d36f9d8a,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-044,Owen Reed,owen.reed@nexora.example,HR,People Operations Specialist,Europe,2022-08-01,active
+e7e84233-6897-5aae-88e5-53155bd4ed2e,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-045,Sofia Reed,sofia.reed@nexora.example,Operations,Operations Manager,Asia Pacific,2023-09-01,active
+bb9c584c-49af-50c6-b12b-0fac2c9be2f4,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-046,Lucas Reed,lucas.reed@nexora.example,Sales,Account Executive,North America,2021-10-01,active
+c9df9329-11a4-546c-a822-46520fbba272,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-047,Amelia Reed,amelia.reed@nexora.example,Marketing,Growth Specialist,Europe,2022-11-01,active
+f523600c-5f76-5751-b86c-25cb882ddc6a,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-048,Mateo Reed,mateo.reed@nexora.example,Finance,Financial Analyst,Asia Pacific,2023-12-01,active
+4d806f7e-4ed3-58c1-ae6a-e782cf84f0b6,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-049,Ava Kim,ava.kim@nexora.example,HR,People Operations Specialist,North America,2021-01-01,active
+bf4600da-7a60-5169-bf90-13f4146a02ff,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-050,Liam Kim,liam.kim@nexora.example,Operations,Operations Manager,Europe,2022-02-01,active
+047bf2ee-a6cf-5261-962f-b927921051e0,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-051,Maya Kim,maya.kim@nexora.example,Sales,Account Executive,Asia Pacific,2023-03-01,active
+40a34b27-b971-5f4d-8239-da021491b5c1,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-052,Noah Kim,noah.kim@nexora.example,Marketing,Growth Specialist,North America,2021-04-01,active
+2e5e3f9a-3cbe-54f1-af9e-55a169750725,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-053,Zara Kim,zara.kim@nexora.example,Finance,Financial Analyst,Europe,2022-05-01,active
+32c9f2d0-8ce8-5e6e-954c-73248067f728,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-054,Ethan Kim,ethan.kim@nexora.example,HR,People Operations Specialist,Asia Pacific,2023-06-01,active
+4f288690-55d3-577e-b774-bec3b374c011,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-055,Priya Kim,priya.kim@nexora.example,Operations,Operations Manager,North America,2021-07-01,active
+a6b19d50-eda2-5d2e-b8c5-19a241cb2abe,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-056,Owen Kim,owen.kim@nexora.example,Sales,Account Executive,Europe,2022-08-01,active
+dd452e07-9324-5f66-a619-4ef8cfd62a96,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-057,Sofia Kim,sofia.kim@nexora.example,Marketing,Growth Specialist,Asia Pacific,2023-09-01,active
+e66e4141-1fa2-5202-80cc-3922711377ce,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-058,Lucas Kim,lucas.kim@nexora.example,Finance,Financial Analyst,North America,2021-10-01,active
+e7099e6f-1864-5e6e-84bc-020aa89e7f05,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-059,Amelia Kim,amelia.kim@nexora.example,HR,People Operations Specialist,Europe,2022-11-01,active
+7db74fc6-ece6-5d04-9e65-d5c162611431,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-060,Mateo Kim,mateo.kim@nexora.example,Operations,Operations Manager,Asia Pacific,2023-12-01,active
+a793cbbc-b28d-59ef-9328-d57073caccd6,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-061,Ava Walker,ava.walker@nexora.example,Sales,Account Executive,North America,2021-01-01,active
+58d13956-3f66-5ead-af69-e6db4c468a7c,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-062,Liam Walker,liam.walker@nexora.example,Marketing,Growth Specialist,Europe,2022-02-01,active
+5b7f3aa2-7754-56fa-bdb6-912ce345474a,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-063,Maya Walker,maya.walker@nexora.example,Finance,Financial Analyst,Asia Pacific,2023-03-01,active
+c5a510fd-a8b2-506b-915f-c29d6b3689e9,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-064,Noah Walker,noah.walker@nexora.example,HR,People Operations Specialist,North America,2021-04-01,active
+f727ed5c-1dec-5e91-8693-197179a1f37d,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-065,Zara Walker,zara.walker@nexora.example,Operations,Operations Manager,Europe,2022-05-01,active
+c85d3d82-0941-5299-a781-2cb1fbad73aa,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-066,Ethan Walker,ethan.walker@nexora.example,Sales,Account Executive,Asia Pacific,2023-06-01,active
+c55b7e9f-6140-5d0f-921c-d61c584708ac,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-067,Priya Walker,priya.walker@nexora.example,Marketing,Growth Specialist,North America,2021-07-01,active
+0655f00e-730c-51ec-8cdd-98886517fc94,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-068,Owen Walker,owen.walker@nexora.example,Finance,Financial Analyst,Europe,2022-08-01,active
+80d2ce5d-4109-5348-b0ec-d554bdd715b7,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-069,Sofia Walker,sofia.walker@nexora.example,HR,People Operations Specialist,Asia Pacific,2023-09-01,active
+58a129a7-d5c5-508d-a524-09db7d39741f,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-070,Lucas Walker,lucas.walker@nexora.example,Operations,Operations Manager,North America,2021-10-01,active
+c2dd95ac-df4b-5f64-a05f-67bbbac74351,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-071,Amelia Walker,amelia.walker@nexora.example,Sales,Account Executive,Europe,2022-11-01,active
+725af7f5-6cc3-57fe-892f-0d052f926778,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-072,Mateo Walker,mateo.walker@nexora.example,Marketing,Growth Specialist,Asia Pacific,2023-12-01,active
+1c7493fd-7872-5b55-b0df-256a347f8d2b,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-073,Ava Garcia,ava.garcia@nexora.example,Finance,Financial Analyst,North America,2021-01-01,active
+029e5466-e160-5ad5-a441-8e4ebe9f70ac,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-074,Liam Garcia,liam.garcia@nexora.example,HR,People Operations Specialist,Europe,2022-02-01,active
+08f75e89-de07-561b-82df-ea0323fcb681,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-075,Maya Garcia,maya.garcia@nexora.example,Operations,Operations Manager,Asia Pacific,2023-03-01,active
+ba969f47-f0ba-5612-98d1-87845db093d4,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-076,Noah Garcia,noah.garcia@nexora.example,Sales,Account Executive,North America,2021-04-01,active
+05e50d58-5a57-5037-ab7e-17766d0794cc,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-077,Zara Garcia,zara.garcia@nexora.example,Marketing,Growth Specialist,Europe,2022-05-01,active
+85c4301f-4304-5162-b7f4-ec7cdd75080b,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-078,Ethan Garcia,ethan.garcia@nexora.example,Finance,Financial Analyst,Asia Pacific,2023-06-01,active
+9b2e78d3-93e6-5c4a-a087-23b8c8303416,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-079,Priya Garcia,priya.garcia@nexora.example,HR,People Operations Specialist,North America,2021-07-01,active
+54900d70-2675-589d-b54c-3e7de8a01a3d,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-080,Owen Garcia,owen.garcia@nexora.example,Operations,Operations Manager,Europe,2022-08-01,active
+c6e2a69d-18a7-53fc-a75b-58a2e9755523,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-081,Sofia Garcia,sofia.garcia@nexora.example,Sales,Account Executive,Asia Pacific,2023-09-01,active
+35d20412-cd8e-58ff-9c35-2fdfe44e7343,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-082,Lucas Garcia,lucas.garcia@nexora.example,Marketing,Growth Specialist,North America,2021-10-01,active
+1b78bf34-bcf8-5ddc-a1de-806d52588dc3,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-083,Amelia Garcia,amelia.garcia@nexora.example,Finance,Financial Analyst,Europe,2022-11-01,active
+f0b47501-9efc-5aa1-87b8-b3272365a181,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-084,Mateo Garcia,mateo.garcia@nexora.example,HR,People Operations Specialist,Asia Pacific,2023-12-01,active
+c0e88a3e-19b0-5fe7-8307-078b7f751a8d,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-085,Ava Brooks,ava.brooks@nexora.example,Operations,Operations Manager,North America,2021-01-01,active
+3ee7d2ba-861d-5a8a-a0e5-2079a60409dc,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-086,Liam Brooks,liam.brooks@nexora.example,Sales,Account Executive,Europe,2022-02-01,active
+d1b1674c-b8f4-55c7-be57-0aa47c93eec2,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-087,Maya Brooks,maya.brooks@nexora.example,Marketing,Growth Specialist,Asia Pacific,2023-03-01,active
+645829d5-a02f-55ad-9f96-c641d74a29e7,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-088,Noah Brooks,noah.brooks@nexora.example,Finance,Financial Analyst,North America,2021-04-01,active
+ea30f8bc-ac81-593c-bf2f-6b4c4b5a1d90,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-089,Zara Brooks,zara.brooks@nexora.example,HR,People Operations Specialist,Europe,2022-05-01,active
+5424fb27-e358-57f9-921e-eb38a1c6f766,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-090,Ethan Brooks,ethan.brooks@nexora.example,Operations,Operations Manager,Asia Pacific,2023-06-01,active
+9eef1638-561f-5274-9278-afd7f2e999eb,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-091,Priya Brooks,priya.brooks@nexora.example,Sales,Account Executive,North America,2021-07-01,active
+c285cf36-47a4-52b4-941a-2b61b313e95c,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-092,Owen Brooks,owen.brooks@nexora.example,Marketing,Growth Specialist,Europe,2022-08-01,active
+015b101c-1af8-5a63-a952-fcc2a493218c,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-093,Sofia Brooks,sofia.brooks@nexora.example,Finance,Financial Analyst,Asia Pacific,2023-09-01,active
+d6adc191-ca73-5a17-aab5-ad025ed13366,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-094,Lucas Brooks,lucas.brooks@nexora.example,HR,People Operations Specialist,North America,2021-10-01,active
+eb937c27-74f4-5e3b-b25b-1f8f74668569,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-095,Amelia Brooks,amelia.brooks@nexora.example,Operations,Operations Manager,Europe,2022-11-01,active
+10161365-d689-5069-8819-e5771cec9d3c,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-096,Mateo Brooks,mateo.brooks@nexora.example,Sales,Account Executive,Asia Pacific,2023-12-01,active
+94dc935d-d866-5af4-a3f2-ef992a45cfd5,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-097,Ava Shah,ava.shah@nexora.example,Marketing,Growth Specialist,North America,2021-01-01,active
+f017944f-53d5-5171-a44f-28f92602db51,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-098,Liam Shah,liam.shah@nexora.example,Finance,Financial Analyst,Europe,2022-02-01,active
+5b73fad3-050b-5fd4-a304-34e5a103a66b,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-099,Maya Shah,maya.shah@nexora.example,HR,People Operations Specialist,Asia Pacific,2023-03-01,active
+1d438803-0d24-5800-99bd-168a46927928,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-100,Noah Shah,noah.shah@nexora.example,Operations,Operations Manager,North America,2021-04-01,active
+c563f646-0514-5bea-b9e8-eba2a50d0727,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-101,Zara Shah,zara.shah@nexora.example,Sales,Account Executive,Europe,2022-05-01,active
+81ab861a-af21-5a31-9f78-8fea03e99978,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-102,Ethan Shah,ethan.shah@nexora.example,Marketing,Growth Specialist,Asia Pacific,2023-06-01,active
+46e8adcb-9435-542a-ab39-802748937822,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-103,Priya Shah,priya.shah@nexora.example,Finance,Financial Analyst,North America,2021-07-01,active
+cbc0260f-438f-5de5-9fff-23e6ed0fe7cd,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-104,Owen Shah,owen.shah@nexora.example,HR,People Operations Specialist,Europe,2022-08-01,active
+55f35b10-4984-5801-849b-d7332019033e,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-105,Sofia Shah,sofia.shah@nexora.example,Operations,Operations Manager,Asia Pacific,2023-09-01,active
+78e054e4-d538-5c9c-a24e-ea470bd5b914,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-106,Lucas Shah,lucas.shah@nexora.example,Sales,Account Executive,North America,2021-10-01,active
+992a5785-b2c8-5b68-a959-a04740bba9b9,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-107,Amelia Shah,amelia.shah@nexora.example,Marketing,Growth Specialist,Europe,2022-11-01,active
+6bb80d2a-bf81-5a6d-b0c4-28babed7e174,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-108,Mateo Shah,mateo.shah@nexora.example,Finance,Financial Analyst,Asia Pacific,2023-12-01,active
+6bf85950-7585-5391-b564-457692aa8452,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-109,Ava Turner,ava.turner@nexora.example,HR,People Operations Specialist,North America,2021-01-01,active
+b1855faa-fbf8-5ad0-926b-a4af349737af,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-110,Liam Turner,liam.turner@nexora.example,Operations,Operations Manager,Europe,2022-02-01,active
+08f4b9ab-b341-569e-8e5c-5302d4754155,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-111,Maya Turner,maya.turner@nexora.example,Sales,Account Executive,Asia Pacific,2023-03-01,active
+ed74e9a8-2563-5e1b-8683-3a4301403cba,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-112,Noah Turner,noah.turner@nexora.example,Marketing,Growth Specialist,North America,2021-04-01,active
+e38ba904-ea52-5d26-862d-86c811d2addc,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-113,Zara Turner,zara.turner@nexora.example,Finance,Financial Analyst,Europe,2022-05-01,active
+129752c5-a335-5360-ac34-834e8c1d9dcb,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-114,Ethan Turner,ethan.turner@nexora.example,HR,People Operations Specialist,Asia Pacific,2023-06-01,active
+d03872cc-b543-5ff2-83d0-1129009b198a,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-115,Priya Turner,priya.turner@nexora.example,Operations,Operations Manager,North America,2021-07-01,active
+b8f78167-f94f-50e9-8ce9-4cc270ff2ff5,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-116,Owen Turner,owen.turner@nexora.example,Sales,Account Executive,Europe,2022-08-01,active
+68357205-0f92-5156-a432-b0c31c432982,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-117,Sofia Turner,sofia.turner@nexora.example,Marketing,Growth Specialist,Asia Pacific,2023-09-01,active
+432a04cf-ba49-54e3-9773-482c2fa9ab43,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-118,Lucas Turner,lucas.turner@nexora.example,Finance,Financial Analyst,North America,2021-10-01,active
+5186c8b2-eed5-5e68-8216-53856ede869c,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-119,Amelia Turner,amelia.turner@nexora.example,HR,People Operations Specialist,Europe,2022-11-01,active
+089bd633-7f48-5b76-87d0-a0d6922c712d,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NXE-120,Mateo Turner,mateo.turner@nexora.example,Operations,Operations Manager,Asia Pacific,2023-12-01,active

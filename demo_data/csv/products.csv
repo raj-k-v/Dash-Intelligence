@@ -1,0 +1,4 @@
+id,company_id,sku,name,tier,monthly_price,active
+91a73754-d48b-508f-a9fa-7ead9add6f88,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NX-START,Nexora Starter,Starter,149.00,true
+d825e42b-8329-5808-a206-bde20b093e5d,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NX-GROW,Nexora Growth,Growth,399.00,true
+d6ce917b-7c2e-5663-adb0-3d60c241efb4,d3ae10a7-0ede-5e2b-b842-6cede5c19d0e,NX-SCALE,Nexora Scale,Scale,899.00,true
