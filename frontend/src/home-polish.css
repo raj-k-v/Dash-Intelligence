@@ -37,12 +37,6 @@
   background: transparent;
 }
 
-.chat-view .conversation .message.user {
-  border: 1px solid #202123;
-  background: #141920;
-  color: #ededed;
-}
-
 .chat-view.is-empty .chat-scroll {
   padding-inline: 24px;
 }

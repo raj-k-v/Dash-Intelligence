@@ -368,8 +368,8 @@ body {
 .chat-view .composer:focus-within { border-color: var(--garden-line-active); }
 .chat-view .composer textarea { color: var(--garden-text); }
 .chat-view .composer textarea::placeholder { color: var(--garden-muted); }
-.chat-view .conversation .message.user { background: var(--garden-raised); border-color: var(--garden-line); }
 .chat-view .conversation .message { color: var(--garden-text); }
+.chat-view .conversation .message.user { background: var(--garden-raised); border: 1px solid var(--garden-line); }
 .chat-view .message.assistant .message-label, .chat-view .thinking { color: var(--garden-muted); }
 .chat-view .composer-footer button.send-button:disabled { background: var(--md-surface-container-highest); border-color: var(--garden-line-subtle); color: var(--garden-muted); }
 .chat-view .composer-footer button.send-button.is-ready { background: var(--garden-text); border-color: var(--garden-line); color: var(--garden-background); }
