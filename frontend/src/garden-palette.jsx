@@ -13,6 +13,7 @@ const palettes = [
   ['blush', 'Blush', '#FAD4D8', '#C8102E', '#274690', '#FFE3E6', '#1A1A1A', 'light'],
   ['mono', 'Mono', '#000000', '#F2F2F2', '#6E6E6E', '#000000', '#FFFFFF'],
 ].map(([id, name, background, flower, stem, outline, ink, tone = 'dark']) => ({ id, name, background, flower, stem, outline, ink, tone }));
+const defaultPalette = palettes.find(palette => palette.id === 'paper');
 const previousPalettes = { poppy: 'rose-noir', fern: 'moss', iris: 'orchid', amber: 'citrus', rosewater: 'blush', moon: 'mono' };
 const storageKey = 'dash.gardenPalette';
 const PaletteContext = createContext(null);
@@ -22,9 +23,9 @@ export function GardenPaletteProvider({ children }) {
     try {
       const stored = window.localStorage.getItem(storageKey);
       const id = previousPalettes[stored] || stored;
-      return palettes.find(item => item.id === id) || palettes[0];
+      return palettes.find(item => item.id === id) || defaultPalette;
     } catch {
-      return palettes[0];
+      return defaultPalette;
     }
   });
 
@@ -37,6 +38,7 @@ export function GardenPaletteProvider({ children }) {
     root.style.setProperty('--garden-vine', palette.stem);
     root.style.setProperty('--garden-bloom-edge', palette.outline);
     root.style.setProperty('--garden-text', palette.ink);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', palette.background);
     try {
       window.localStorage.setItem(storageKey, palette.id);
     } catch {

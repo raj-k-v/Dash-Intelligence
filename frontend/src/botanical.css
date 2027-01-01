@@ -1,18 +1,18 @@
-@property --garden-background { syntax: '<color>'; inherits: true; initial-value: #000; }
-@property --garden-vine { syntax: '<color>'; inherits: true; initial-value: #3257ff; }
-@property --garden-bloom { syntax: '<color>'; inherits: true; initial-value: #ff1400; }
-@property --garden-bloom-edge { syntax: '<color>'; inherits: true; initial-value: #ffb4a8; }
-@property --garden-text { syntax: '<color>'; inherits: true; initial-value: #fff; }
+@property --garden-background { syntax: '<color>'; inherits: true; initial-value: #f3eee4; }
+@property --garden-vine { syntax: '<color>'; inherits: true; initial-value: #1c2b8f; }
+@property --garden-bloom { syntax: '<color>'; inherits: true; initial-value: #ff3b1f; }
+@property --garden-bloom-edge { syntax: '<color>'; inherits: true; initial-value: #ffd2c4; }
+@property --garden-text { syntax: '<color>'; inherits: true; initial-value: #111; }
 @property --butterfly-fold { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --butterfly-phase { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 
 :root {
-  --garden-background: #000;
-  --garden-vine: #3257ff;
-  --garden-bloom: #ff1400;
-  --garden-bloom-edge: #ffb4a8;
-  --garden-text: #fff;
-  --garden-neutral: #0e0e0e;
+  --garden-background: #f3eee4;
+  --garden-vine: #1c2b8f;
+  --garden-bloom: #ff3b1f;
+  --garden-bloom-edge: #ffd2c4;
+  --garden-text: #111;
+  --garden-neutral: #fff;
   --garden-fade: color-mix(in srgb, var(--garden-background) 44%, var(--garden-neutral));
   --garden-surface: color-mix(in srgb, var(--garden-fade) 95%, var(--garden-text));
   --garden-raised: color-mix(in srgb, var(--garden-surface) 92%, var(--garden-text));
@@ -20,8 +20,8 @@
   --garden-line-active: color-mix(in srgb, var(--garden-vine) 36%, var(--garden-text));
   --garden-line-subtle: color-mix(in srgb, var(--garden-line) 35%, var(--garden-surface));
   --garden-highlight: var(--garden-text);
-  --garden-muted: color-mix(in srgb, var(--garden-text) 79%, var(--garden-surface));
-  --garden-error: #ffc6bd;
+  --garden-muted: color-mix(in srgb, var(--garden-text) 89%, var(--garden-surface));
+  --garden-error: #7e1730;
   --garden-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --garden-label: 'DM Mono', ui-monospace, 'Courier New', monospace;
   --md-primary: var(--garden-highlight);
@@ -36,18 +36,18 @@
   --md-on-surface: var(--garden-text);
   --md-on-surface-variant: var(--garden-muted);
   --font-interface: 'Roboto Flex', 'Segoe UI', system-ui, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
   background: var(--garden-background);
   color: var(--garden-text);
   transition: 320ms cubic-bezier(.25,.75,.35,1);
   transition-property: --garden-background, --garden-vine, --garden-bloom, --garden-bloom-edge, --garden-text;
 }
 
-:root[data-garden-tone='light'] {
-  color-scheme: light;
-  --garden-neutral: #fff;
-  --garden-error: #7e1730;
-  --garden-muted: color-mix(in srgb, var(--garden-text) 89%, var(--garden-surface));
+:root[data-garden-tone='dark'] {
+  color-scheme: dark;
+  --garden-neutral: #0e0e0e;
+  --garden-error: #ffc6bd;
+  --garden-muted: color-mix(in srgb, var(--garden-text) 79%, var(--garden-surface));
 }
 
 body, .app, .main {
