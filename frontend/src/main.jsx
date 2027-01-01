@@ -7,6 +7,8 @@ import { fetchChatJson } from './chat-fetch.js';
 import { workspaceFetch, workspaceJson } from './workspace-api.js';
 import { Management, WorkspaceGate } from './workspace-access.jsx';
 import { AnswerText } from './answer-text.jsx';
+import { GardenArt } from './botanical-art.jsx';
+import { GardenPalette, GardenPaletteProvider } from './garden-palette.jsx';
 import './styles.css';
 import './dark.css';
 import './codex-theme.css';
@@ -23,6 +25,7 @@ import './empty-chat.css';
 import './material-expressive.css';
 import './home-polish.css';
 import './analytics-live.css';
+import './botanical.css';
 
 const Icon = ({name, size=19}) => {
   const shapes = {
@@ -234,7 +237,13 @@ function Chat({conversationId = null, initialMessages = [], onConversationCreate
   return <section className={`chat-view${messages.length===0?' is-empty':''}`} aria-label="Dash Chat">
     <div className="chat-scroll" ref={scrollRef} onScroll={event=>{const el=event.currentTarget;followRef.current=el.scrollHeight-el.scrollTop-el.clientHeight<100;setShowLatest(!followRef.current);}}>
     {messages.length === 0 && <div className="chat-empty-state">
-      <h1 className="chat-empty-title" id="chat-title">What would you like to understand?</h1>
+      <div className="chat-garden-hero">
+        <GardenArt growth={Math.min(3, Math.ceil(question.trim().length / 14))} />
+        <h1 className="chat-empty-title garden-display" id="chat-title">
+          <span>What would you</span>{' '}<span>like to understand?</span>
+        </h1>
+        <GardenArt variant="weave" />
+      </div>
       {composer}
       {suggestionChips}
       {recent.length > 0 && <div className="recent-prompts"><span>RECENT QUESTIONS</span>{recent.map(item => <button key={item} onClick={() => setQuestion(item)}>{item}</button>)}</div>}
@@ -266,7 +275,7 @@ function Analytics() {
   const points = key => { const values = monthly.map(item => Number(item[key] || 0)); const max = Math.max(...values, 1); return values.map((value, index) => `${(index / Math.max(values.length - 1, 1)) * 600},${155 - (value / max) * 130}`).join(' '); };
   const q4 = monthly.filter(item => item.month.slice(0, 7) >= '2025-10' && item.month.slice(0, 7) <= '2025-12');
   const q4Sum = key => q4.reduce((sum, item) => sum + Number(item[key] || 0), 0);
-  return <section className="analytics" aria-labelledby="analytics-title"><div className="section-heading"><div><span className="eyebrow">YOUR COMPANY AT A GLANCE</span><h1 id="analytics-title">Company analytics<span>.</span></h1><p>Understand the numbers behind your business.</p></div></div>
+  return <section className="analytics" aria-labelledby="analytics-title"><div className="section-heading garden-section-heading"><div><span className="eyebrow">YOUR COMPANY AT A GLANCE</span><h1 className="garden-display" id="analytics-title">Company analytics</h1><p>Understand the numbers behind your business.</p></div><GardenArt variant="sprig" /></div>
     <div className="demo-banner"><span className="status-dot"/>Demo dataset <span className="banner-divider"/> {metricsError || 'Figures are loaded from the synthetic Nexora database.'}</div>
     {metrics && <><div className="metric-grid"><Metric title="Q4 2025 REVENUE" value={money(metrics.revenue)} note="Paid orders · Oct–Dec 2025" accent="↗"/><Metric title="CUSTOMERS" value={metrics.customers.toLocaleString()} note={`${metrics.active_customers.toLocaleString()} currently active`} accent="◉"/><Metric title="TEAM MEMBERS" value={metrics.employees.toLocaleString()} note="Active employees" accent="◌"/><Metric title="Q4 CUSTOMER CHURN" value={metrics.churned.toLocaleString()} note="Customers with a Q4 churn date" accent="◷"/></div>
     <div className="analytics-grid"><div className="panel performance"><div className="panel-top"><div><span className="eyebrow">MONTHLY PERFORMANCE</span><h2>Revenue and operating costs</h2></div><span className="panel-icon"><Icon name="chart"/></span></div><p>Paid order revenue and expenses from January 2024 through December 2025.</p><div className="chart-placeholder live-chart" role="img" aria-label="Monthly paid order revenue and expenses"><div className="chart-grid"><span/><span/><span/><span/></div><svg className="chart-line live-chart-lines" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"><polyline className="chart-revenue-line" points={points('revenue')}/><polyline className="chart-expense-line" points={points('expenses')}/></svg></div><div className="analytics-legend"><span><i className="legend-revenue"/>Paid revenue</span><span><i className="legend-expense"/>Expenses</span></div></div>
@@ -774,6 +783,7 @@ function App({ session, onSignOut }) {
 
   return <div className="app">
     <aside className={sidebarOpen?'sidebar':'sidebar is-collapsed'} id="workspace-sidebar">
+      <div className="sidebar-garden"><GardenArt variant="sidebar" /></div>
       <div className="sidebar-heading"><button type="button" className="sidebar-toggle" aria-label={sidebarOpen?'Collapse sidebar':'Open sidebar'} title={sidebarOpen?'Collapse sidebar':'Open sidebar'} data-tooltip={sidebarOpen?'Collapse sidebar':'Open sidebar'} aria-controls="workspace-sidebar" aria-expanded={sidebarOpen} onClick={()=>setSidebarOpen(value=>!value)}><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>{(sidebarOpen||brandPresent)&&<div className="brand" aria-label="Dash Intelligence" aria-hidden={!sidebarOpen}><span className="brand-name">Dash Intelligence</span></div>}</div>
       <div className="sidebar-panel">
       <div className="workspace-label" aria-hidden="true">WORKSPACE</div>
@@ -794,6 +804,8 @@ function App({ session, onSignOut }) {
     </aside>
     <main className="main">
       <header className="topbar"><div className="breadcrumbs">Workspace <span>/</span> <strong>{pageTitle[tab]}</strong></div><div className="header-right"><span className={`connection-pill ${backendOnline===true?'is-online':backendOnline===false?'is-offline':''}`}><span/>{backendOnline===true?'Connected':backendOnline===false?'Offline':'Connecting'}</span><span className="demo-pill" title={session.email}>{session.company}</span>
+        <div className="garden-toolbar-palette"><GardenPalette /></div>
+        <GardenPalette compact />
         <button className="access-secondary workspace-signout" disabled={signingOut} onClick={async ()=>{
           setSigningOut(true);
           setSignOutError('');
@@ -811,4 +823,4 @@ function App({ session, onSignOut }) {
 }
 
 
-createRoot(document.getElementById('root')).render(<WorkspaceGate Workspace={App}/>);
+createRoot(document.getElementById('root')).render(<GardenPaletteProvider><WorkspaceGate Workspace={App}/></GardenPaletteProvider>);

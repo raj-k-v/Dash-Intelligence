@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { FormattedAnswer } from './answer-text.jsx';
 import { WorkspaceWelcome } from './master-welcome.jsx';
+import { GardenArt } from './botanical-art.jsx';
+import { GardenPalette } from './garden-palette.jsx';
 import { workspaceJson } from './workspace-api.js';
 import './workspace-access.css';
 
@@ -84,9 +86,15 @@ function SignIn({ onSignedIn, notice }) {
   }
 
   return <main className="access-shell">
+    <div className="access-garden-field" aria-hidden="true">
+      <GardenArt variant="sprig" /><GardenArt variant="sprig" />
+    </div>
     <form className="access-card" onSubmit={submit}>
       <p className="access-product">Dash Intelligence</p>
-      <h1>Sign in</h1>
+      <div className="access-garden-heading">
+        <h1 className="garden-display">Sign in</h1>
+        <GardenArt variant="sprig" />
+      </div>
       {notice && <p role="status">{notice}</p>}
       {step === 'email' ? <>
         <p>Enter the email your master admin granted access to.</p>
@@ -118,6 +126,7 @@ function SignIn({ onSignedIn, notice }) {
             : 'Demo access is unavailable on this deployment.'}
         </p>
       </div>
+      <div className="access-palette"><GardenPalette /></div>
     </form>
   </main>;
 }
@@ -311,7 +320,10 @@ export function Management() {
   }
 
   return <section className="management-panel" aria-labelledby="management-title">
-    <h1 id="management-title">Management access</h1>
+    <div className="garden-section-heading management-heading">
+      <h1 className="garden-display" id="management-title">Management access</h1>
+      <GardenArt variant="sprig" />
+    </div>
     <nav className="management-tabs" aria-label="Management">
       {pages.map(page => <button key={page.id} type="button" aria-pressed={tab === page.id}
         onClick={() => openManagementTab(page.id)}>{page.label}</button>)}

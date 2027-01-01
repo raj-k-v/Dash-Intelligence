@@ -1,0 +1,507 @@
+@property --garden-background { syntax: '<color>'; inherits: true; initial-value: #000; }
+@property --garden-vine { syntax: '<color>'; inherits: true; initial-value: #3257ff; }
+@property --garden-bloom { syntax: '<color>'; inherits: true; initial-value: #ff1400; }
+@property --garden-bloom-edge { syntax: '<color>'; inherits: true; initial-value: #ffb4a8; }
+@property --garden-text { syntax: '<color>'; inherits: true; initial-value: #fff; }
+@property --butterfly-fold { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --butterfly-phase { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+:root {
+  --garden-background: #000;
+  --garden-vine: #3257ff;
+  --garden-bloom: #ff1400;
+  --garden-bloom-edge: #ffb4a8;
+  --garden-text: #fff;
+  --garden-neutral: #0e0e0e;
+  --garden-fade: color-mix(in srgb, var(--garden-background) 44%, var(--garden-neutral));
+  --garden-surface: color-mix(in srgb, var(--garden-fade) 95%, var(--garden-text));
+  --garden-raised: color-mix(in srgb, var(--garden-surface) 92%, var(--garden-text));
+  --garden-line: color-mix(in srgb, var(--garden-vine) 52%, var(--garden-muted));
+  --garden-line-active: color-mix(in srgb, var(--garden-vine) 36%, var(--garden-text));
+  --garden-line-subtle: color-mix(in srgb, var(--garden-line) 35%, var(--garden-surface));
+  --garden-highlight: var(--garden-text);
+  --garden-muted: color-mix(in srgb, var(--garden-text) 79%, var(--garden-surface));
+  --garden-error: #ffc6bd;
+  --garden-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --garden-label: 'DM Mono', ui-monospace, 'Courier New', monospace;
+  --md-primary: var(--garden-highlight);
+  --md-error: var(--garden-error);
+  --md-outline: var(--garden-line-active);
+  --md-outline-variant: var(--garden-line);
+  --md-surface: var(--garden-background);
+  --md-surface-container-low: var(--garden-surface);
+  --md-surface-container: var(--garden-surface);
+  --md-surface-container-high: var(--garden-raised);
+  --md-surface-container-highest: color-mix(in srgb, var(--garden-raised) 91%, var(--garden-text));
+  --md-on-surface: var(--garden-text);
+  --md-on-surface-variant: var(--garden-muted);
+  --font-interface: 'Roboto Flex', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+  background: var(--garden-background);
+  color: var(--garden-text);
+  transition: 320ms cubic-bezier(.25,.75,.35,1);
+  transition-property: --garden-background, --garden-vine, --garden-bloom, --garden-bloom-edge, --garden-text;
+}
+
+:root[data-garden-tone='light'] {
+  color-scheme: light;
+  --garden-neutral: #fff;
+  --garden-error: #7e1730;
+  --garden-muted: color-mix(in srgb, var(--garden-text) 89%, var(--garden-surface));
+}
+
+body, .app, .main {
+  background: var(--garden-background);
+  color: var(--garden-text);
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:is(input, textarea) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.garden-display {
+  color: var(--garden-text);
+  font-family: var(--garden-display);
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.sidebar .brand-name,
+.sidebar .nav-label,
+.sidebar .recent-heading-title,
+.topbar .breadcrumbs,
+.access-product,
+.analytics .eyebrow,
+.analytics .metric-top { font-family: var(--garden-label); font-weight: 500; }
+.sidebar .nav-label { font-size: .84rem; }
+
+.botanical-art {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.botanical-stem {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 1;
+  stroke-dasharray: 1 1;
+  animation: botanical-draw var(--grow-duration) cubic-bezier(.23,.72,.3,1) var(--growth-delay) both;
+}
+
+.botanical-leaf {
+  fill: currentColor;
+  opacity: .76;
+  transform-origin: 0 0;
+  animation: botanical-unfurl .8s cubic-bezier(.18,.82,.35,1) var(--growth-delay) both;
+}
+
+.botanical-leaf-vein { fill: none; stroke: var(--garden-background); stroke-width: .8; stroke-linecap: round; }
+
+.botanical-petals {
+  transform-origin: 0 0;
+  animation: botanical-petal-drift var(--petal-breeze) ease-in-out var(--petal-phase) infinite alternate;
+}
+.botanical-rose-petal {
+  transform-origin: 0 10px;
+  animation: botanical-open-petal .56s cubic-bezier(.2,.72,.3,1) calc(var(--growth-delay) + var(--petal-delay)) both;
+}
+.botanical-rose-trace {
+  fill: none;
+  stroke: var(--garden-bloom-edge);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: .9;
+  stroke-dasharray: 1 1;
+}
+.botanical-rose-fold {
+  stroke-width: .72;
+  animation: botanical-draw .38s ease-out calc(var(--growth-delay) + var(--petal-delay) + 110ms) both;
+}
+.botanical-rose-center {
+  animation: botanical-draw .52s ease-out calc(var(--growth-delay) + 590ms) both;
+}
+
+.botanical-vine {
+  color: var(--garden-vine);
+  transform-box: view-box;
+  animation: botanical-breeze var(--breeze) ease-in-out var(--phase) infinite alternate;
+}
+
+.botanical-dew { fill: var(--garden-highlight); }
+.botanical-butterfly {
+  --butterfly-fold: 0;
+  --wing-in-flight: abs(cos(var(--butterfly-phase)));
+  --wing-open: calc(var(--wing-in-flight) * (1 - var(--butterfly-fold)) + (.24 + .13 * var(--wing-in-flight)) * var(--butterfly-fold));
+  animation: botanical-flight-opacity var(--flight-time) linear both,
+    botanical-wingbeat var(--wingbeat) linear infinite;
+}
+.botanical-butterfly.is-visiting {
+  animation: botanical-flight-opacity var(--flight-time) linear both,
+    botanical-wingbeat var(--wingbeat) linear infinite,
+    botanical-perch var(--flight-time) ease-in-out both;
+}
+.botanical-wing { transform-origin: 0 0; transform: scaleX(calc(.12 + .88 * var(--wing-open))); }
+.botanical-wing-spot { opacity: clamp(0, (var(--wing-open) - .35) * 16, 1); }
+.botanical-butterfly-bank { transform-origin: 0 0; animation: botanical-bank 2.1s ease-in-out infinite; }
+
+@keyframes botanical-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@keyframes botanical-unfurl {
+  0% { transform: rotate(-36deg) scale(.08, .02); opacity: 0; }
+  64% { transform: rotate(7deg) scale(1.07, .97); opacity: 1; }
+  100% { transform: rotate(0) scale(1); opacity: 1; }
+}
+@keyframes botanical-open-petal {
+  0% { opacity: 0; transform: rotate(-18deg) scale(.05); }
+  56% { opacity: 1; transform: rotate(3deg) scale(1.08); }
+  81% { transform: rotate(-1deg) scale(.99); }
+  100% { opacity: 1; transform: rotate(0) scale(1); }
+}
+@keyframes botanical-breeze {
+  0% { transform: rotate(-2.35deg) skewX(.4deg); }
+  34% { transform: rotate(.7deg) skewX(-.3deg); }
+  56% { transform: rotate(-.45deg); }
+  100% { transform: rotate(2.35deg) skewX(-.4deg); }
+}
+@keyframes botanical-petal-drift { from { transform: rotate(-6deg) scale(.97); } to { transform: rotate(6deg) scale(1.03); } }
+@keyframes botanical-wingbeat { from { --butterfly-phase: 0deg; } to { --butterfly-phase: 180deg; } }
+@keyframes botanical-bank {
+  0%, 100% { transform: rotate(calc(var(--butterfly-lean) * (1 - var(--butterfly-fold)))); }
+  36% { transform: translateY(calc(-5px * (1 - var(--butterfly-fold)))) rotate(calc((var(--butterfly-lean) + 9deg) * (1 - var(--butterfly-fold)))); }
+  72% { transform: translateY(calc(3px * (1 - var(--butterfly-fold)))) rotate(calc((var(--butterfly-lean) - 4deg) * (1 - var(--butterfly-fold)))); }
+}
+@keyframes botanical-flight-opacity { 0%, 100% { opacity: 0; } 12%, 86% { opacity: 1; } }
+@keyframes botanical-perch {
+  0%, 27%, 61%, 100% { --butterfly-fold: 0; }
+  33%, 43%, 55% { --butterfly-fold: 1; }
+  47% { --butterfly-fold: .56; }
+}
+
+.sidebar, .sidebar.is-collapsed {
+  background: var(--garden-fade);
+  border-inline-end: 1px solid var(--garden-line);
+}
+.sidebar .sidebar-heading .brand-name { color: var(--garden-highlight); font-weight: 500; letter-spacing: .01em; }
+.sidebar .nav.active, .mobile-nav button.active { background: var(--garden-raised); color: var(--garden-text); }
+.sidebar .sidebar-heading .sidebar-toggle, .mobile-nav button, .recent-empty, .thread-loading { color: var(--garden-muted); }
+.sidebar .nav:hover:not(.active), .sidebar .sidebar-toggle:hover, .sidebar .sidebar-utility-button:hover,
+.sidebar .recent-row:hover, .recent-filter-menu > button:hover { background: var(--garden-raised); color: var(--garden-text); }
+.sidebar .nav.active svg, .sidebar .sidebar-utility-button:hover svg { color: var(--garden-highlight); }
+.sidebar .recent-row.is-active, .sidebar .recent-row[aria-current='true'] { background: var(--garden-raised); }
+.sidebar .recent-row-dot { border-color: var(--garden-line); }
+.sidebar .sidebar-history, .sidebar .recent-list { border-color: var(--garden-line); }
+.sidebar .recent-heading-title { color: var(--garden-text); }
+.sidebar-garden {
+  position: absolute;
+  z-index: 6;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 35px;
+  height: min(90%, 600px);
+  overflow: clip;
+  pointer-events: none;
+  transition: width 360ms cubic-bezier(.22, 1.12, .36, 1);
+}
+.sidebar-garden .botanical-art {
+  width: 100%;
+  height: 100%;
+}
+.sidebar.is-collapsed .sidebar-garden { width: 23px; }
+.sidebar-garden .botanical-vine { animation-name: botanical-climber-sway; }
+.sidebar-garden .botanical-stem { stroke-width: 1.5; }
+@keyframes botanical-climber-sway { from { transform: rotate(-.44deg); } to { transform: rotate(.44deg); } }
+.main > .topbar { z-index: 3; background: var(--garden-fade); border-color: var(--garden-line); }
+.topbar .demo-pill, .workspace-signout { background: var(--garden-surface); color: var(--garden-highlight); border-color: var(--garden-line); }
+.topbar .connection-pill.is-online { color: var(--garden-muted); }
+.topbar .connection-pill.is-online > span, .analytics .demo-banner .status-dot { background: var(--garden-line-active); }
+.mobile-nav { background: var(--garden-surface); border-color: var(--garden-line); }
+.recent-menu, .recent-filter-menu, .palette-search, .palette-results {
+  background: var(--garden-raised);
+  border-color: var(--garden-line);
+  color: var(--garden-text);
+}
+.recent-error button, .thread-error button, .history-inline-search .history-search,
+.sidebar .recent-rename, .answer-table-scroll { border-color: var(--garden-line); }
+.chat-error, .recent-error, .thread-error,
+.access-card .access-error, .management-panel .access-error { color: var(--garden-error); }
+.thread-error button, .recent-error button, .analytics-load-state button { background: var(--garden-raised); color: var(--garden-text); }
+.answer-table th, .answer-table tbody tr + tr td,
+.management-transcript article, .analytics .chart-grid span, .analytics .insight { border-color: var(--garden-line-subtle); }
+
+.garden-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--garden-line);
+  border-radius: 999px;
+  background: var(--garden-fade);
+}
+.garden-palette-swatch {
+  --swatch-size: 28px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--swatch-size);
+  height: var(--swatch-size);
+  min-height: var(--swatch-size);
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--swatch-stem, var(--garden-vine)) 58%, var(--swatch-bg, var(--garden-background)));
+  border-radius: 50%;
+  background: var(--swatch-bg, var(--garden-background));
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.garden-palette-swatch::before {
+  content: '';
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--swatch-flower, var(--garden-bloom));
+  transition: transform 160ms ease;
+}
+.garden-palette-swatch[aria-pressed='true'] {
+  border-color: var(--garden-text);
+}
+.garden-palette-swatch[aria-pressed='true']::before { transform: scale(1.1); }
+.garden-palette-swatch:focus-visible, .garden-palette-trigger:focus-visible {
+  outline: 2px solid var(--garden-text) !important;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .garden-palette-swatch:hover, .garden-palette-trigger:hover { border-color: var(--garden-text); }
+  .garden-palette-swatch:hover::before { transform: scale(1.18); }
+}
+.garden-palette-menu { display: none; position: relative; flex: none; }
+.garden-palette-trigger {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  list-style: none;
+  border: 1px solid var(--garden-line);
+  border-radius: 50%;
+  background: var(--garden-surface);
+  cursor: pointer;
+}
+.garden-palette-trigger::-webkit-details-marker { display: none; }
+.garden-palette-trigger .garden-palette-swatch { --swatch-size: 22px; }
+.garden-palette-menu > .garden-palette {
+  display: grid;
+  grid-template-columns: repeat(5, max-content);
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  max-width: none;
+  padding: 6px;
+  background: var(--garden-raised);
+  box-shadow: 0 12px 24px #0009;
+  transform-origin: top right;
+  animation: garden-palette-open 220ms cubic-bezier(.22,.8,.3,1) both;
+}
+@keyframes garden-palette-open {
+  from { opacity: 0; transform: translateY(-4px) scale(.965); }
+  to { opacity: 1; transform: none; }
+}
+.access-palette { justify-self: center; margin-block-start: 3px; }
+
+.chat-view.is-empty .chat-empty-state {
+  gap: 15px;
+  padding-block: 18px 72px;
+  animation: none;
+}
+.chat-view.is-empty .chat-empty-state::before { background: none; }
+
+.chat-garden-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  min-height: clamp(168px, 36cqw, 292px);
+}
+
+.chat-garden-hero :is(.botanical-art-hero, .botanical-art-weave) {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -7%;
+  width: 114%;
+  height: 100%;
+}
+.chat-garden-hero .botanical-art-weave { z-index: 1; }
+.botanical-art-weave .botanical-stem { stroke-width: 1.25; opacity: .65; }
+
+.chat-garden-hero .chat-empty-title {
+  width: 100%;
+  margin: 0;
+  padding: 0 4px 12px;
+  font-family: var(--garden-display);
+  font-size: clamp(23px, 9.15cqw, 72px);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.055em;
+  white-space: normal;
+  text-wrap: balance;
+  animation: botanical-title-in .6s ease-out both;
+}
+.chat-garden-hero .chat-empty-title span { display: block; }
+.chat-garden-hero .chat-empty-title span + span { margin-top: .06em; }
+
+@keyframes botanical-title-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.chat-view .composer, .chat-view .composer:active, .chat-view .composer:focus-within {
+  background: var(--garden-raised);
+  border-color: var(--garden-line);
+  box-shadow: 0 14px 32px #0004;
+}
+.chat-view .composer:focus-within { border-color: var(--garden-line-active); }
+.chat-view .composer textarea { color: var(--garden-text); }
+.chat-view .composer textarea::placeholder { color: var(--garden-muted); }
+.chat-view .conversation .message.user { background: var(--garden-raised); border-color: var(--garden-line); }
+.chat-view .conversation .message { color: var(--garden-text); }
+.chat-view .message.assistant .message-label, .chat-view .thinking { color: var(--garden-muted); }
+.chat-view .composer-footer button.send-button:disabled { background: var(--md-surface-container-highest); border-color: var(--garden-line-subtle); color: var(--garden-muted); }
+.chat-view .composer-footer button.send-button.is-ready { background: var(--garden-text); border-color: var(--garden-line); color: var(--garden-background); }
+.chat-view .composer-footer button.send-button.is-ready:hover { background: var(--garden-muted); color: var(--garden-background); }
+.chat-view .composer-footer button.send-button.is-loading, .chat-view .composer-footer button.send-button.is-returning .waveform { color: var(--garden-text); }
+.chat-view.is-empty .chat-empty-state > .suggestions .suggestion {
+  border-color: var(--garden-line);
+  color: var(--garden-text);
+  background: var(--garden-surface);
+}
+.chat-view.is-empty .chat-empty-state > .suggestions .suggestion:hover {
+  background: var(--garden-raised);
+  border-color: var(--md-outline);
+}
+.suggestion-icon { color: var(--garden-highlight); }
+.chat-empty-state > .chat-empty-footnote, .under-composer { color: var(--garden-muted); }
+.source-list, .source-heading, .source-chip { border-color: var(--garden-line); }
+.source-chip:hover { border-color: var(--garden-line-active); }
+
+.garden-section-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.garden-section-heading > div { min-width: 0; }
+.garden-section-heading > .botanical-art { flex: 0 1 235px; width: min(29%, 235px); opacity: .8; }
+.garden-section-heading h1.garden-display {
+  margin: .02em 0 .07em;
+  font-family: var(--garden-display);
+  font-size: clamp(40px, 5.35vw, 72px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+.section-heading p { color: var(--garden-muted); }
+.analytics .eyebrow, .analytics .metric-top { color: var(--garden-muted); }
+.analytics .demo-banner, .analytics .panel, .management-list li, .management-transcript {
+  background: var(--garden-surface);
+  border: 1px solid var(--garden-line);
+}
+.analytics .demo-banner, .analytics .panel small, .analytics .panel p, .analytics-note { color: var(--garden-muted); }
+.analytics .metric-icon { color: var(--garden-highlight); background: var(--garden-raised); }
+.analytics .panel-icon { align-self: flex-start; color: var(--garden-highlight); }
+.analytics .metric strong { font-family: var(--font-interface); letter-spacing: -.04em; font-weight: 550; }
+.analytics .panel h2 { font-family: var(--font-interface); letter-spacing: -.02em; }
+.analytics .insight { background-color: var(--garden-surface); }
+.analytics .chart-revenue-line { stroke: var(--garden-highlight); }
+.analytics .chart-expense-line { stroke: var(--garden-bloom); }
+.analytics .legend-revenue { background: var(--garden-highlight); }
+.analytics .legend-expense { background: var(--garden-bloom); }
+.analytics .metric strong, .analytics .panel h2, .analytics .insight strong { color: var(--garden-text); }
+.management-heading { min-height: 78px; }
+.management-heading h1.garden-display { font-size: clamp(35px, 4.75vw, 61px); }
+.management-tabs button { background: var(--garden-raised); color: var(--garden-text); }
+.management-tabs button[aria-pressed='true'] { background: var(--garden-highlight); color: var(--garden-background); }
+
+.access-shell {
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  overflow: auto;
+  overflow-x: clip;
+  align-items: safe center;
+  background: var(--garden-background);
+  color: var(--garden-text);
+}
+.access-garden-field { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.access-garden-field .botanical-art { position: absolute; width: min(53vw, 690px); opacity: .46; }
+.access-garden-field .botanical-art:first-child { top: 17%; left: -5%; transform: rotate(-28deg); }
+.access-garden-field .botanical-art:last-child { right: -7%; bottom: 10%; transform: rotate(155deg); }
+.access-card { position: relative; background: var(--garden-surface); border-color: var(--garden-line); box-shadow: 0 22px 78px #0008; }
+.access-product { color: var(--garden-highlight); }
+.access-garden-heading { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 70px; }
+.access-garden-heading h1 { font-size: clamp(38px, 9vw, 60px); line-height: 1; }
+.access-garden-heading .botanical-art { margin-inline-end: -2px; width: 46%; opacity: .87; }
+.access-card p, .management-panel small { color: var(--garden-muted); }
+.management-panel { color: var(--garden-text); }
+.access-card input, .management-grant input { background: var(--garden-fade); border-color: var(--garden-line); color: var(--garden-text); }
+.access-card .access-primary, .management-panel .access-primary { color: var(--garden-background); background: var(--garden-highlight); }
+.access-card .access-primary:hover, .management-panel .access-primary:hover { background: var(--garden-muted); }
+.access-card .access-secondary, .management-panel .access-secondary { background: var(--garden-raised); color: var(--garden-text); border-color: var(--garden-line); }
+.access-card .access-secondary:hover, .management-panel .access-secondary:hover { background: var(--md-surface-container-highest); }
+.access-shell :focus-visible, .management-panel :focus-visible { outline-color: var(--garden-highlight) !important; }
+
+.master-welcome { background: var(--garden-background); color: var(--garden-text); }
+.master-welcome .master-welcome-skip, .master-welcome .master-welcome-skip:hover { color: var(--garden-muted); }
+.master-welcome-lettering { position: relative; }
+.welcome-garden-art { position: absolute; inset: 50% auto auto 50%; width: min(70vw, 600px); transform: translate(-50%, -1%) rotate(-4deg); opacity: .68; }
+.welcome-garden-art svg { width: 100%; }
+
+@media (max-width: 1160px) {
+  .garden-toolbar-palette { display: none; }
+  .garden-palette-menu { display: block; }
+}
+
+@media (min-width: 681px) {
+  .sidebar { position: relative; }
+}
+
+@media (max-width: 750px) {
+  .chat-view:not(.is-empty) .chat-bottom { padding-bottom: max(72px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 680px) {
+  .mobile-nav { left: calc(50% + 36px); max-width: calc(100vw - 88px); }
+  .mobile-nav button { min-width: 0; min-height: 42px; gap: 4px; padding: 6px 8px; white-space: nowrap; }
+  .mobile-nav button svg { width: 16px; flex: none; }
+  .topbar .header-right { position: relative; }
+  .garden-palette-menu { position: static; }
+  .garden-palette-menu > .garden-palette .garden-palette-swatch { --swatch-size: 36px; }
+  .chat-view.is-empty .chat-empty-state { padding-block: 14px 24px; gap: 12px; }
+  .chat-garden-hero { min-height: clamp(152px, 48cqw, 212px); }
+  .chat-garden-hero .chat-empty-title { padding-bottom: 8px; }
+  .chat-garden-hero :is(.botanical-art-hero, .botanical-art-weave) { inset-inline: -10%; width: 120%; }
+  .garden-section-heading { gap: 6px; }
+  .garden-section-heading > .botanical-art { flex-basis: 95px; width: 27%; }
+  .garden-section-heading h1.garden-display { font-size: clamp(32px, 8vw, 55px); }
+  .analytics .metric strong { font-size: clamp(17px, 4.3vw, 25px); overflow-wrap: anywhere; }
+  .access-garden-field .botanical-art { opacity: .29; }
+}
+
+@media (max-width: 460px) {
+  .access-palette .garden-palette { display: grid; grid-template-columns: repeat(5, max-content); }
+  .topbar .demo-pill, .topbar .breadcrumbs span { display: none; }
+  .topbar .breadcrumbs { font-size: 0; }
+  .topbar .breadcrumbs strong { font-size: .75rem; }
+}
+
+@media (max-width: 380px) {
+  .garden-palette-menu > .garden-palette { gap: 3px; padding: 5px; }
+  .garden-palette-menu > .garden-palette .garden-palette-swatch { --swatch-size: 34px; }
+  .garden-section-heading > .botanical-art { display: none; }
+}

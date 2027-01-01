@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { GardenArt } from './botanical-art.jsx';
 import './master-welcome.css';
 
 // The pen follows reading order with hand-timed overlaps. The backdrop stays
@@ -48,6 +49,7 @@ export function WorkspaceWelcome({ onClose, includeSir }) {
     }}
   >
     <h1 id="master-welcome-title" className="sr-only">{includeSir ? 'Welcome, sir' : 'Welcome'}</h1>
+    <div className="welcome-garden-art" aria-hidden="true"><GardenArt variant="sprig" /></div>
     <svg className={`master-welcome-lettering${includeSir ? '' : ' master-welcome-lettering-short'}`}
       viewBox={includeSir ? '0 0 646 164' : '0 0 460 164'} aria-hidden="true" focusable="false">
       {(includeSir ? [...welcomeStrokes, ...sirStrokes] : welcomeStrokes).map(([path, delay, duration]) => <path
